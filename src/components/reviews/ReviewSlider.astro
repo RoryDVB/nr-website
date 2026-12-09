@@ -1,0 +1,95 @@
+---
+// Rustige quote-slider (04-reviews.md). Eén review tegelijk, geen autoplay.
+import Icon from '../Icon.astro';
+import { zichtbareReviews } from '../../data/reviews';
+const lijst = zichtbareReviews();
+---
+{lijst.length > 0 && (
+  <section class="section review-slider" aria-labelledby="reviews-kop">
+    <div class="container">
+      <h2 class="h-lg" id="reviews-kop">Wat clubs ervan zeggen</h2>
+      <div class="rs" role="region" aria-roledescription="carousel" aria-label="Reviews van clubs" tabindex="0" data-review-slider>
+        <span class="rs__mark" aria-hidden="true">“</span>
+        <ul class="rs__slides">
+          {lijst.map((r, i) => (
+            <li class:list={['rs__slide', { 'is-active': i === 0 }]} role="group" aria-roledescription="slide" aria-label={`${i + 1} van ${lijst.length}`}>
+              <figure class:list={{ 'is-voorbeeld': r.status === 'voorbeeld' }}>
+                {r.status === 'voorbeeld' && <span class="voorbeeld-label">Voorbeeldtekst</span>}
+                <blockquote><p>{r.short ?? r.quote}</p></blockquote>
+                <figcaption>
+                  <strong>{r.name}</strong>
+                  <span>{[r.role, r.club, r.place].filter(Boolean).join(', ')}</span>
+                  {r.caseUrl && <a class="text-link" href={r.caseUrl}>Lees het verhaal</a>}
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+        {lijst.length > 1 && (
+          <div class="rs__nav">
+            <button class="icon-btn" type="button" aria-label="Vorige" data-prev><Icon name="arrow-left" /></button>
+            <div class="rs__dots">
+              {lijst.map((_, i) => <button type="button" class:list={{ 'is-active': i === 0 }} aria-label={`Review ${i + 1}`} data-dot={i} />)}
+            </div>
+            <button class="icon-btn" type="button" aria-label="Volgende" data-next><Icon name="arrow-right" /></button>
+          </div>
+        )}
+        <p class="sr-only" aria-live="polite" data-live></p>
+      </div>
+    </div>
+  </section>
+)}
+<style>
+  .review-slider{overflow:hidden}
+  .rs{position:relative;margin-top:var(--space-10);touch-action:pan-y;border-radius:var(--radius-md)}
+    .rs__slides{z-index:1}
+  .rs__mark{position:absolute;right:0;top:-.12em;font:var(--fw-black) clamp(9rem,22vw,20rem)/1 var(--font-display);color:var(--teal-100);pointer-events:none;user-select:none}
+  .rs__slides{list-style:none;margin:0;padding:0;display:grid;position:relative}
+  /* Zonder JavaScript staan de reviews onder elkaar; met JavaScript op elkaar met een zachte fade. */
+  .rs__slide{padding-block:var(--space-6)}
+  .is-ready .rs__slide{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity var(--dur-slow) var(--ease-out),visibility 0s var(--dur-slow)}
+  .is-ready .rs__slide.is-active{opacity:1;visibility:visible;transition-delay:0s}
+  figure{display:grid;gap:var(--space-6);max-width:960px}
+  blockquote{margin:0}
+  blockquote p{font:var(--fw-bold) clamp(1.375rem,1rem + 1.8vw,2.5rem)/1.25 var(--font-display);letter-spacing:var(--ls-snug);color:var(--text-strong);text-wrap:pretty}
+  figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--space-1) var(--space-4);font:var(--text-body-md)}
+  figcaption strong{color:var(--text-strong);font-weight:var(--fw-bold)}
+  figcaption span{color:var(--text-muted)}
+  figcaption a{padding-block:var(--space-3)}
+  .rs__nav{display:flex;align-items:center;gap:var(--space-5);margin-top:var(--space-8)}
+  .rs__dots{display:flex}
+  .rs__dots button{width:44px;height:44px;display:grid;place-items:center;background:none;border:0;cursor:pointer;padding:0;margin-inline:-12px}
+  .rs__dots button::before{content:"";width:10px;height:10px;border-radius:var(--radius-round);background:var(--ink-300);transition:background var(--dur-base),transform var(--dur-base) var(--ease-out)}
+  .rs__dots button.is-active::before{background:var(--teal-600);transform:scale(1.4)}
+  .rs__dots button:hover::before{background:var(--teal-500)}
+  @media (prefers-reduced-motion:reduce){.is-ready .rs__slide{transition:none}}
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-review-slider]').forEach((root) => {
+    const slides = [...root.querySelectorAll<HTMLElement>('.rs__slide')];
+    const dots = [...root.querySelectorAll<HTMLElement>('[data-dot]')];
+    const live = root.querySelector<HTMLElement>('[data-live]')!;
+    if (slides.length < 2) return;
+    root.classList.add('is-ready');
+    let i = 0;
+    const go = (n: number) => {
+      i = (n + slides.length) % slides.length;
+      slides.forEach((s, k) => s.classList.toggle('is-active', k === i));
+      dots.forEach((d, k) => { d.classList.toggle('is-active', k === i); d.setAttribute('aria-current', String(k === i)); });
+      live.textContent = `Review ${i + 1} van ${slides.length}: ${slides[i].querySelector('strong')?.textContent ?? ''}`;
+    };
+    root.querySelector('[data-prev]')!.addEventListener('click', () => go(i - 1));
+    root.querySelector('[data-next]')!.addEventListener('click', () => go(i + 1));
+    dots.forEach((d, k) => d.addEventListener('click', () => go(k)));
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') go(i - 1);
+      if (e.key === 'ArrowRight') go(i + 1);
+    });
+    let x0: number | null = null;
+    root.addEventListener('pointerdown', (e) => { x0 = e.clientX; });
+    root.addEventListener('pointerup', (e) => {
+      if (x0 !== null && Math.abs(e.clientX - x0) > 48) go(i + (e.clientX < x0 ? 1 : -1));
+      x0 = null;
+    });
+  });
+</script>

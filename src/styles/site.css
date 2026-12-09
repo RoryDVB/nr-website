@@ -93,3 +93,7 @@ body{overflow-x:clip}
 .tone-dark .field input{background:var(--ink-900);border-color:var(--ink-700);color:var(--ink-0)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Voorbeeldtekst: templatetekst die alleen op previews zichtbaar is. Altijd met label en gestippelde rand. */
+.is-voorbeeld{outline:2px dashed var(--amber-500);outline-offset:var(--space-4);border-radius:var(--radius-md)}
+.voorbeeld-label{display:inline-block;justify-self:start;padding:4px 10px;border-radius:var(--radius-pill);background:var(--amber-50);color:var(--ink-950);font:var(--text-label)}

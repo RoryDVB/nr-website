@@ -1,20 +1,16 @@
 ---
-// Tijdelijk: toont de basiscomponenten uit fase 1. Fase 3 vervangt dit door de homepage.
+// Tijdelijk: toont de componenten uit fase 1 en 2. Fase 3 vervangt dit door de homepage.
 import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
-import Button from '../components/Button.astro';
-import CtaBand from '../components/CtaBand.astro';
-import DemoForm from '../components/DemoForm.astro';
+import VideoReviews from '../components/reviews/VideoReviews.astro';
+import ReviewSlider from '../components/reviews/ReviewSlider.astro';
+import ReviewBlock from '../components/reviews/ReviewBlock.astro';
 ---
 <Base title="NextRound">
   <Section tone="dark">
-    <div style="padding-top:var(--space-24);display:grid;gap:var(--space-6)">
-      <h1 class="h-xl">Basiscomponenten</h1>
-      <p class="lead">Header, footer, sectie, knoppen, CTA-band en demoformulier.</p>
-      <div style="display:flex;gap:12px;flex-wrap:wrap"><Button href="/concept-studio">Ontwerp je box zone</Button><Button variant="outline" href="#demo">Plan een demo</Button></div>
-    </div>
+    <h1 class="h-lg" style="padding-top:var(--space-20);margin-bottom:var(--space-12)">Clubs die het al doen</h1>
+    <VideoReviews caseLink />
   </Section>
-  <Section><h2 class="h-lg">Lichte sectie</h2><p class="lead">Tekst op wit.</p><p style="margin-top:24px"><Button variant="outline" onLight href="#demo">Plan een demo</Button></p></Section>
-  <CtaBand circuit title="Ontwerp jouw Boxing Zone" text="Kies je doelen, zie wat past en stel je eigen concept samen. Zonder account, in een paar minuten." label="Start de Concept Studio" />
-  <Section id="demo"><div style="max-width:520px"><DemoForm /></div></Section>
+  <ReviewSlider />
+  <ReviewBlock reviewId="ruitersbos-voorbeeld" image="/media/cases/ruitersbos/ruitersbos-les-actie" imageAlt="Twee sporters trainen aan een NextRound-bokszak bij Fysiotherapie Ruitersbos" />
 </Base>
