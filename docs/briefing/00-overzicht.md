@@ -44,6 +44,7 @@ Ambitieus, filmisch en zelfverzekerd. Denk aan een premium tech-merk, niet aan e
 - `VideoFrame`: verticale of liggende video in een `.media-frame` (gradientrand), poster vooraf, afspelen met geluid na een tik. Zie `docs/media.md`.
 - `Section`: container, verticale ritmes (`--space-24` tot `--space-32` op desktop), donkere of lichte variant.
 - `CtaBand`: "Ontwerp jouw Boxing Zone" blok dat de Concept Studio start, optioneel met doel vooraf aangevinkt (`/concept-studio?doel=daluren`).
+- `VideoReviews`, `ReviewSlider`, `ReviewBlock`: zie `04-reviews.md`. Data in `src/data/reviews.ts`.
 - `DemoForm`: naam, naam van je gym, e-mail, knop "Plan een demo". Voor nu een stub (zie Concept Studio, stap 6).
 
 ## Techniek

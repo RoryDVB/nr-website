@@ -93,9 +93,13 @@ Teksten (voorstel, gebaseerd op het UX-plan):
 
 Donkere sectie, kop "Voel de competitie, zie de software". Twee kaarten: Speed Challenge (korte uitleg, knop "Speel de challenge", voor nu naar `#`) en Training App en Group App (beeld van een echt dashboard: `public/media/cases/ruitersbos/ruitersbos-tablet-live-data.webp`, knop "Bekijk de demo"). De game en demo zelf bouwen we in een latere fase.
 
-## 6. Echte ervaringen: Ruitersbos
+## 6. Video-reviews: "Clubs die het al doen"
 
-Kop "Clubs die het al doen". De twee Ruitersbos-video's in `VideoFrame` met gradientrand (zie `docs/media.md`), plus een korte introtekst en een knop "Lees het verhaal van Ruitersbos" naar `/projecten/fysiotherapie-ruitersbos`. Alleen echte namen. Geen quotes zolang de klant ze niet heeft goedgekeurd.
+Donkere sectie met het component `VideoReviews` uit `docs/briefing/04-reviews.md`. Voor nu de twee Ruitersbos-video's. Mobiel één video per scherm met pijlen en swipen, gedempt automatisch afspelen in beeld, geluidsknop op elke video. Onder de rij een korte introtekst en de knop "Lees het verhaal van Ruitersbos" naar `/projecten/fysiotherapie-ruitersbos`.
+
+## 6b. Review-slider: "Wat clubs ervan zeggen"
+
+Lichte sectie direct daarna, met het component `ReviewSlider` (zie `04-reviews.md`). Drie bestaande reviews van de huidige site plus, alleen op previews, de voorbeeldreview van Ruitersbos.
 
 ## 7. Jouw gym, jouw stijl
 

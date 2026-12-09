@@ -9,7 +9,9 @@ De case is twee dingen tegelijk: een inspirerend klantverhaal én een landingspa
 1. **Hero.** H1 met de ondernemersvraag, korte intro, meta-regel (Oosterhout · 6 NextRound-systemen · actief sinds januari 2026) en direct een echte video. Donker. Op desktop tekst links, verticale video rechts in een `VideoFrame`. Op mobiel video onder de tekst.
 2. **Drie voordelen** met lijn-iconen: Nieuwe doelgroep, Community, Meer toepassingen. Elk met één zin.
 3. **Het verhaal** in vier hoofdstukken (ambitie, hoe NextRound wordt ingezet, wat men ervaart, extra toepassingen). Elk hoofdstuk een eigen blok met een beeld: gebruik `ruitersbos-les-actie` en `ruitersbos-tablet-live-data`. Op desktop een rustige twee-koloms opbouw met wisselende kanten, of een sticky beeld links met tekst die rechts doorloopt. Geen eyebrows: de hoofdstuktitels zijn gewone koppen.
-4. **De klant aan het woord.** Beide video's naast elkaar (desktop) in `VideoFrame` met de goud-cyaan rand, licht verschoven in hoogte voor dynamiek. Mobiel: onder elkaar of horizontaal swipen. Bij elke video een korte titel ("De trainer over de lessen", "Sporters over de training") en wie er te zien is.
+4. **De klant aan het woord.** Het component `VideoReviews` (zie `04-reviews.md`) met beide video's: desktop naast elkaar, licht verschoven in hoogte voor dynamiek; mobiel één per scherm met pijlen, swipen en een geluidsknop. Bij elke video een korte titel ("De trainer over de lessen", "Sporters over de training") en wie er te zien is.
+
+Tussen hoofdstuk 2 en 3 van het verhaal komt een `ReviewBlock` met de voorbeeldreview van Ruitersbos (alleen op previews zichtbaar, met label "Voorbeeldtekst"). Zie `04-reviews.md`.
 5. **Vervolgstap.** `CtaBand`: "Ontdek wat een Boxing Zone voor jouw club kan betekenen", knop "Ontwerp jouw Boxing Zone" naar `/concept-studio?doel=nieuwe-leden`.
 6. **Meer ontdekken.** Twee kaarten voor de andere cases: Robby's Coaching en Remy Bonjasky × Squad, met de status "Binnenkort". Geen links naar niet-bestaande pagina's.
 
