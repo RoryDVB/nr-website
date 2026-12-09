@@ -1,0 +1,25 @@
+---
+// Blok dat de Concept Studio start, optioneel met een doel vooraf aangevinkt.
+import Button from './Button.astro';
+import CircuitBackground from './CircuitBackground.astro';
+interface Props { title: string; text?: string; label?: string; doel?: string; circuit?: boolean; id?: string }
+const { title, text, label = 'Ontwerp je box zone', doel, circuit = false, id = 'cta' } = Astro.props;
+const href = doel ? `/concept-studio?doel=${doel}` : '/concept-studio';
+---
+<section class:list={['cta-band tone-dark', { 'has-circuit': circuit }]} aria-labelledby={`${id}-kop`}>
+  {circuit && <CircuitBackground />}
+  <div class="container cta-band__in">
+    <h2 class="h-xl" id={`${id}-kop`}>{title}</h2>
+    {text && <p class="lead">{text}</p>}
+    <Button href={href} data-track="cta_concept_studio">{label}</Button>
+  </div>
+</section>
+<style>
+  .cta-band{padding-block:var(--space-24);position:relative}
+  .cta-band:not(.has-circuit){border-block:1px solid var(--ink-800)}
+  .cta-band__in{display:grid;justify-items:center;text-align:center;gap:var(--space-6)}
+  .cta-band .h-xl{max-width:14ch}
+  .cta-band .lead{max-width:44ch;color:var(--ink-200)}
+  @media (min-width:1024px){.cta-band{padding-block:calc(var(--space-32) + var(--space-16))}}
+  @media (max-width:767px){.cta-band :global(.btn){width:100%}}
+</style>

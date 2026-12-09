@@ -1,0 +1,35 @@
+---
+// Eén video in een mediakader: poster vooraf, afspelen met geluid na een tik (docs/media.md).
+import Icon from './Icon.astro';
+import type { VideoReview } from '../data/reviews';
+interface Props { video: VideoReview; label?: string }
+const { video, label = `Speel video af: ${video.title}` } = Astro.props;
+---
+<div class="media-frame video-frame" data-video-frame>
+  <video playsinline preload="none" poster={video.poster} width="720" height="1280">
+    <source src={video.src540} type="video/mp4" media="(max-width: 767px)" />
+    <source src={video.src720} type="video/mp4" />
+  </video>
+  <button class="video-frame__play" type="button" aria-label={label}><span><Icon name="play" size={28} /></span></button>
+</div>
+<style>
+  .video-frame{position:relative}
+  .video-frame video{aspect-ratio:9/16;object-fit:cover}
+  .video-frame__play{position:absolute;inset:0;display:grid;place-items:center;background:none;border:0;cursor:pointer;border-radius:var(--radius-media)}
+  .video-frame__play span{display:grid;place-items:center;width:76px;height:76px;border-radius:var(--radius-round);background:var(--gold-500);color:var(--ink-950);padding-left:4px;transition:transform var(--dur-base) var(--ease-out)}
+  .video-frame__play:hover span{transform:scale(1.06)}
+  .video-frame__play:active span{transform:scale(.97)}
+  .video-frame__play:focus-visible{border-radius:var(--radius-media)}
+  .video-frame.is-playing .video-frame__play{display:none}
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-video-frame]').forEach((frame) => {
+    const video = frame.querySelector('video')!;
+    frame.querySelector('button')!.addEventListener('click', () => {
+      frame.classList.add('is-playing');
+      video.controls = true;
+      video.play();
+      video.focus();
+    });
+  });
+</script>

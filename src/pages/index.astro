@@ -1,18 +1,20 @@
 ---
-// Tijdelijke startpagina. Claude Code vervangt dit door de homepage uit docs/briefing/01-homepage.md.
+// Tijdelijk: toont de basiscomponenten uit fase 1. Fase 3 vervangt dit door de homepage.
 import Base from '../layouts/Base.astro';
-import Logo from '../components/Logo.astro';
-import CircuitBackground from '../components/CircuitBackground.astro';
+import Section from '../components/Section.astro';
+import Button from '../components/Button.astro';
+import CtaBand from '../components/CtaBand.astro';
+import DemoForm from '../components/DemoForm.astro';
 ---
-<Base title="NextRound" dark>
-  <main class="has-circuit" style="min-height:100vh;display:grid;place-content:center;gap:24px;padding:0 20px">
-    <CircuitBackground />
-    <Logo variant="lijn" height={40} />
-    <p style="font:var(--text-body-lg)">Setup staat klaar. Zie CLAUDE.md en docs/briefing.</p>
-    <div style="display:flex;gap:12px;flex-wrap:wrap">
-      <a class="btn btn--primary" href="#">Ontwerp jouw Boxing Zone</a>
-      <a class="btn btn--outline" href="#">Plan een demo</a>
+<Base title="NextRound">
+  <Section tone="dark">
+    <div style="padding-top:var(--space-24);display:grid;gap:var(--space-6)">
+      <h1 class="h-xl">Basiscomponenten</h1>
+      <p class="lead">Header, footer, sectie, knoppen, CTA-band en demoformulier.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap"><Button href="/concept-studio">Ontwerp je box zone</Button><Button variant="outline" href="#demo">Plan een demo</Button></div>
     </div>
-  </main>
+  </Section>
+  <Section><h2 class="h-lg">Lichte sectie</h2><p class="lead">Tekst op wit.</p><p style="margin-top:24px"><Button variant="outline" onLight href="#demo">Plan een demo</Button></p></Section>
+  <CtaBand circuit title="Ontwerp jouw Boxing Zone" text="Kies je doelen, zie wat past en stel je eigen concept samen. Zonder account, in een paar minuten." label="Start de Concept Studio" />
+  <Section id="demo"><div style="max-width:520px"><DemoForm /></div></Section>
 </Base>
-<style is:global>body.is-dark{background:var(--ink-950)}</style>
