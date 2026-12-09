@@ -1,0 +1,8 @@
+{
+  // Statische site op Cloudflare Workers (Workers Builds bouwt elke branch en maakt een preview-link).
+  "name": "nr-website",
+  "compatibility_date": "2025-09-01",
+  // Bouwt ook als er in het dashboard geen build-commando is ingesteld.
+  "build": { "command": "npm run build" },
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" }
+}
