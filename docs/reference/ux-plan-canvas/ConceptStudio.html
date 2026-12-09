@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Concept Studio flow</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/nextround/styles.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.card{display:flex;flex-direction:column;gap:12px}
+.lbl{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#177c7a}
+.scr{background:#050607;color:#ffffff;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px;height:330px;box-sizing:border-box}
+.q{font-size:20px;font-weight:800;line-height:1.2}
+.opt{border:1.5px solid #343b42;border-radius:12px;padding:9px 12px;font-size:13.5px;color:#dcdfe3}
+.on{border-color:#20b6b3;background:rgba(32,182,179,.16);color:#ffffff;font-weight:700}
+.cap{font-size:14px;line-height:1.5;color:#343b42}
+.bar{height:4px;background:#343b42;border-radius:99px;overflow:hidden}
+</style>
+</helmet>
+<div style="width:1800px;box-sizing:border-box;background:#ffffff;font-family:Canaro, sans-serif;color:#050607;padding:64px 72px">
+  <div class="lbl">Concept Studio</div>
+  <h1 style="margin:10px 0 8px;font-size:40px;line-height:1.1;font-weight:900">Een digitale adviseur in zes schermen</h1>
+  <p style="margin:0 0 22px;font-size:16px;line-height:1.55;color:#4f575f;max-width:1100px">Zelfde logica als de quiz-funnel die we eerder bespraken, maar dan met beeld. Elke vraag verandert de aanbeveling aantoonbaar, anders stellen we hem niet.</p>
+  <div style="display:flex;gap:12px;align-items:center;background:#f6f7f8;border-radius:12px;padding:14px 18px;font-size:15px;margin-bottom:30px">
+    <span style="background:#20b6b3;color:#050607;font-weight:800;padding:5px 12px;border-radius:999px;font-size:13px">Anoniem</span>
+    <span>Stap 1 tot en met 5: geen account, geen e-mail.</span>
+    <span style="background:#ffbd2b;color:#050607;font-weight:800;padding:5px 12px;border-radius:999px;font-size:13px;margin-left:18px">Leadmoment</span>
+    <span>Pas bij bewaren, delen of aanvragen vragen we gegevens. Die gaan direct naar Odoo.</span>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:32px 28px">
+    <div class="card">
+      <div class="lbl">1 · Doelen</div>
+      <div class="scr">
+        <div class="bar"><div style="width:20%;height:4px;background:#20b6b3"></div></div>
+        <div class="q">Wat wil je bereiken?</div>
+        <div style="font-size:13px;color:#9aa1a9">Kies er één of meer</div>
+        <div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:8px">
+          <span class="opt on">Nieuwe leden</span><span class="opt">Ledenbinding</span>
+          <span class="opt on">Groepslessen</span><span class="opt">Meer omzet</span>
+          <span class="opt">Personal training</span><span class="opt on">Daluren benutten</span>
+          <span class="opt">Trainers ontlasten</span><span class="opt">Nieuwe ruimte</span>
+        </div>
+      </div>
+      <div class="cap">Komt een bezoeker via een doeltegel of SEO-pagina binnen, dan staat dat doel al aan.</div>
+    </div>
+
+    <div class="card">
+      <div class="lbl">2 · Situatie</div>
+      <div class="scr">
+        <div class="bar"><div style="width:40%;height:4px;background:#20b6b3"></div></div>
+        <div class="q">Vertel iets over je club</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="opt on">Fitnessclub</span><span class="opt">Boutique studio</span><span class="opt">PT-studio</span><span class="opt">Fysio</span></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="opt">Nieuwbouw</span><span class="opt">Verbouwing</span><span class="opt on">Uitbreiding</span></div>
+        <div style="font-size:13.5px;color:#dcdfe3">Beschikbare ruimte: <b style="color:#ffffff">± 60 m²</b></div>
+        <div style="height:6px;background:#343b42;border-radius:99px;position:relative"><div style="width:45%;height:6px;background:#20b6b3;border-radius:99px"></div></div>
+      </div>
+      <div class="cap">Type club, plan, ruimte, trainingsvormen en doelgroepen. Maximaal vijf vragen in totaal.</div>
+    </div>
+
+    <div class="card">
+      <div class="lbl">3 · Jouw mogelijkheden</div>
+      <div class="scr">
+        <div class="bar"><div style="width:60%;height:4px;background:#20b6b3"></div></div>
+        <div class="q">Dit past bij jouw club</div>
+        <div style="background:#101418;border:1px solid #343b42;border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.5;color:#dcdfe3"><b style="color:#20b6b3">[x] systemen</b> voor groepslessen, 2 tot 3 deelnemers per bokszak, live scores en teamchallenges.</div>
+        <div style="font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:#ffbd2b;font-weight:700">Ook interessant voor jou</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="opt">Bedrijfsuitjes in de middag</span><span class="opt">Schoolclinics</span><span class="opt">Duo-PT en races</span></div>
+      </div>
+      <div class="cap">Aanbeveling uit vaste regels van NextRound, met korte uitleg waarom. Plus kansen waar de bezoeker nog niet aan dacht.</div>
+    </div>
+
+    <div class="card">
+      <div class="lbl">4 · Concept Builder</div>
+      <div class="scr" style="flex-direction:row;gap:14px">
+        <div style="flex:1 1 0;min-width:0;background:#101418;border-radius:12px;display:flex;align-items:center;justify-content:center">
+          <svg viewBox="0 0 300 200" style="width:100%;height:auto" aria-hidden="true">
+            <polygon points="150,190 290,120 150,50 10,120" fill="#0b0d10" stroke="#343b42"></polygon>
+            <polygon points="10,120 150,50 150,0 10,70" fill="#1c2126"></polygon>
+            <line x1="10" y1="70" x2="150" y2="0" stroke="#20b6b3" stroke-width="2"></line>
+            <g fill="#343b42" stroke="#20b6b3"><rect x="32" y="82" width="10" height="28" rx="5"></rect><rect x="62" y="67" width="10" height="28" rx="5"></rect><rect x="92" y="52" width="10" height="28" rx="5"></rect><rect x="122" y="37" width="10" height="28" rx="5"></rect></g>
+            <g fill="#20b6b3"><rect x="27" y="62" width="8" height="6"></rect><rect x="57" y="47" width="8" height="6"></rect><rect x="87" y="32" width="8" height="6"></rect><rect x="117" y="17" width="8" height="6"></rect></g>
+          </svg>
+        </div>
+        <div style="flex:0 0 180px;display:flex;flex-direction:column;gap:10px;font-size:12.5px;color:#dcdfe3">
+          <div>Systemen<div style="display:flex;align-items:center;gap:8px;margin-top:4px"><span class="opt" style="padding:4px 10px">−</span><b style="font-size:18px;color:#ffffff">4</b><span class="opt" style="padding:4px 10px">+</span></div></div>
+          <div>Opstelling<div style="display:flex;gap:6px;margin-top:4px"><span class="opt on" style="padding:4px 8px">1 wand</span><span class="opt" style="padding:4px 8px">2 wanden</span></div></div>
+          <div>Licht<div style="display:flex;gap:6px;margin-top:4px"><span style="width:22px;height:22px;border-radius:6px;background:#20b6b3;outline:2px solid #ffffff"></span><span style="width:22px;height:22px;border-radius:6px;background:#ffbd2b"></span><span style="width:22px;height:22px;border-radius:6px;background:#ffffff"></span></div></div>
+          <div>Modus<div style="display:flex;gap:4px;margin-top:4px;flex-wrap:wrap"><span class="opt" style="padding:4px 8px">PT</span><span class="opt on" style="padding:4px 8px">Groep</span><span class="opt" style="padding:4px 8px">Challenge</span></div></div>
+          <span class="opt" style="text-align:center">Logo uploaden</span>
+        </div>
+      </div>
+      <div class="cap">Isometrische ruimte met vaste, realistische opstellingen langs de wand. Eén tablet per bokszak, altijd. De modus verandert wat er in beeld gebeurt.</div>
+    </div>
+
+    <div class="card">
+      <div class="lbl">5 · Resultaat</div>
+      <div class="scr" style="background:#ffffff;color:#050607;border:1px solid #dcdfe3">
+        <div class="q">Jouw Boxing Zone</div>
+        <div style="display:grid;grid-template-columns:minmax(0, 1fr) minmax(0, 1fr);gap:12px;flex:1 1 auto">
+          <div style="background:#1c2126;border-radius:10px;color:#9aa1a9;font-size:12.5px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px">Beeld van jouw opstelling</div>
+          <div style="display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:1.4;color:#343b42">
+            <span><b>Doelen:</b> nieuwe leden, groepslessen, daluren</span>
+            <span><b>Opstelling:</b> 4 systemen, 1 wand</span>
+            <span><b>Formats:</b> groepsles, teamchallenge, bedrijfsuitje</span>
+            <span><b>Case:</b> Robby's Coaching</span>
+            <span><b>Support:</b> training en ClubJoy</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px"><span style="border:1.5px solid #c1c6cc;border-radius:12px;padding:10px 14px;font-size:13.5px;font-weight:700">Aanpassen</span><span style="background:#20b6b3;border-radius:12px;padding:10px 14px;font-size:13.5px;font-weight:800">Bewaar of deel</span></div>
+      </div>
+      <div class="cap">Direct zichtbaar en aanpasbaar, zonder account. Dit scherm is ook wat de bezoeker straks deelt met een compagnon.</div>
+    </div>
+
+    <div class="card">
+      <div class="lbl" style="color:#bd830a">6 · Bewaren en aanvragen</div>
+      <div class="scr" style="background:#ffffff;color:#050607;border:2px solid #ffbd2b">
+        <div class="q">Bewaar je concept</div>
+        <div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:8px">
+          <label style="display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:700">Naam<input type="text" style="height:36px;border:1px solid #c1c6cc;border-radius:10px"></label>
+          <label style="display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:700">Gym<input type="text" style="height:36px;border:1px solid #c1c6cc;border-radius:10px"></label>
+          <label style="display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:700">E-mail<input type="email" style="height:36px;border:1px solid #c1c6cc;border-radius:10px"></label>
+        </div>
+        <div style="font-size:13px;font-weight:700">Wil je ook:</div>
+        <label style="display:flex;gap:8px;align-items:center;font-size:13.5px"><input type="checkbox"> Een persoonlijk voorstel</label>
+        <label style="display:flex;gap:8px;align-items:center;font-size:13.5px"><input type="checkbox" checked> Een visualisatie van mijn eigen ruimte (foto uploaden)</label>
+        <label style="display:flex;gap:8px;align-items:center;font-size:13.5px"><input type="checkbox"> Een online demo</label>
+      </div>
+      <div class="cap"><b>Naar Odoo:</b> contact, doelen, situatie, opstelling, conceptlink, foto, campagnebron, type aanvraag. Bestaand contact wordt bijgewerkt. Bezoeker krijgt direct een mail met zijn persoonlijke link.</div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1800,"height":1420}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

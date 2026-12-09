@@ -1,0 +1,10 @@
+/* NextRound: Canaro (René Bieder). Zelfde gewichten als het design system, als woff2 vanuit /public/fonts. */
+@font-face{font-family:"Canaro";src:url("/fonts/Canaro-ExtraLight.woff2") format("woff2");font-weight:200;font-style:normal;font-display:swap}
+@font-face{font-family:"Canaro";src:url("/fonts/Canaro-Light.woff2") format("woff2");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"Canaro";src:url("/fonts/Canaro-Book.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Canaro";src:url("/fonts/Canaro-BookItalic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Canaro";src:url("/fonts/Canaro-Medium.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Canaro";src:url("/fonts/Canaro-SemiBold.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Canaro";src:url("/fonts/Canaro-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Canaro";src:url("/fonts/Canaro-ExtraBold.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:"Canaro";src:url("/fonts/Canaro-Black.woff2") format("woff2");font-weight:900;font-style:normal;font-display:swap}

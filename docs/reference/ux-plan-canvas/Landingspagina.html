@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Template SEO- en campagnepagina</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/nextround/styles.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.lbl{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#177c7a}
+.blk{border-top:1px solid #dcdfe3;padding:22px 32px;display:flex;flex-direction:column;gap:8px}
+.tag{align-self:flex-start;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:#eceef0;color:#343b42;padding:3px 8px;border-radius:6px}
+.ph{background:#1c2126;border-radius:12px;color:#9aa1a9;font-size:13px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px}
+.pg{background:#f6f7f8;border:1px solid #dcdfe3;border-radius:10px;padding:8px 12px;font-size:13.5px}
+</style>
+</helmet>
+<div style="width:1440px;box-sizing:border-box;background:#ffffff;font-family:Canaro, sans-serif;color:#050607;padding:64px 72px">
+  <div class="lbl">Template voor SEO- en campagnepagina's</div>
+  <h1 style="margin:10px 0 8px;font-size:40px;line-height:1.1;font-weight:900">Eén template, veel pagina's, gebouwd met Claude Code</h1>
+  <p style="margin:0 0 30px;font-size:16px;line-height:1.55;color:#4f575f;max-width:1000px">Voorbeeld: de pagina voor de zoekvraag "daluren benutten sportschool". Dezelfde blokken vormen ook de campagne-landingspagina's, alleen korter en zonder menu.</p>
+
+  <div style="display:grid;grid-template-columns:minmax(0, 1.5fr) minmax(0, 1fr);gap:44px;align-items:start">
+    <div style="border:1px solid #dcdfe3;border-radius:18px;overflow:hidden">
+      <div style="background:#050607;color:#ffffff;padding:30px 32px;display:flex;flex-direction:column;gap:10px">
+        <span class="tag" style="background:#343b42;color:#ffffff">H1 + direct antwoord</span>
+        <b style="font-size:30px;line-height:1.15">Daluren benutten in je sportschool</b>
+        <span style="font-size:15px;line-height:1.5;color:#c1c6cc">In twee zinnen het antwoord op de zoekvraag. Zo kunnen Google en AI-zoekdiensten de pagina goed samenvatten.</span>
+        <span style="align-self:flex-start;background:#20b6b3;color:#050607;font-weight:800;padding:12px 18px;border-radius:12px;font-size:14px">Ontwerp jouw Boxing Zone (doel: daluren)</span>
+      </div>
+      <div class="blk"><span class="tag">Herkenning</span><span style="font-size:14.5px;line-height:1.5;color:#343b42">Het probleem in de woorden van de clubeigenaar: lege uren, vaste lasten.</span></div>
+      <div class="blk"><span class="tag">Zo pak je het aan</span>
+        <div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:10px">
+          <div class="pg">Bedrijfsuitjes</div><div class="pg">Scholen en verenigingen</div><div class="pg">Virtuele workouts</div>
+        </div>
+      </div>
+      <div class="blk"><span class="tag">Dagplanner-blok</span><div class="ph" style="min-height:90px">Middag geselecteerd: bedrijfsuitje in de Boxing Zone</div></div>
+      <div class="blk"><span class="tag">Echte case</span><span style="font-size:14.5px;line-height:1.5;color:#343b42">"[Quote van een club die dit al doet]" · [Naam, club]</span></div>
+      <div class="blk"><span class="tag">FAQ met structured data</span><span style="font-size:14.5px;line-height:1.5;color:#343b42">Hoeveel ruimte heb ik nodig? · Hoeveel deelnemers per bokszak? · Wie geeft de les?</span></div>
+      <div class="blk" style="background:#f6f7f8"><span class="tag">Verder lezen</span><span style="font-size:14.5px;color:#343b42">Interne links naar Bedrijfsuitjes, Groepslessen en de case</span></div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:22px">
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div class="lbl">Spelregels</div>
+        <div style="font-size:14.5px;line-height:1.55;color:#343b42"><b style="color:#050607">Elke pagina heeft iets eigens:</b> een case, een praktijkvoorbeeld of een concrete opstelling. Geen AI-tekst zonder extra waarde.</div>
+        <div style="font-size:14.5px;line-height:1.55;color:#343b42"><b style="color:#050607">Techniek op orde:</b> title, description, canonical, sitemap, structured data, ondertitels bij video. Vooraf gerenderd, dus leesbaar voor Google, OpenAI en Anthropic.</div>
+        <div style="font-size:14.5px;line-height:1.55;color:#343b42"><b style="color:#050607">Campagnepagina's:</b> zelfde blokken, één boodschap, geen menu en niet in Google. UTM-bron gaat mee naar Odoo.</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div class="lbl">Eerste 12 pagina's (voorstel)</div>
+        <div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:8px">
+          <div class="pg">Slimme bokszak voor sportscholen</div><div class="pg">Interactieve bokstraining</div>
+          <div class="pg">Boxing fitness groepslessen</div><div class="pg">Small-group bokstraining</div>
+          <div class="pg">Boxing studio inrichten</div><div class="pg">Sportschool vernieuwen</div>
+          <div class="pg">Meer leden aantrekken</div><div class="pg">Retentie verbeteren</div>
+          <div class="pg">Daluren benutten</div><div class="pg">Nieuwe verdienmodellen fitnessclub</div>
+          <div class="pg">Bedrijfsuitjes boksen</div><div class="pg">Parkinsonboksen in je club</div>
+        </div>
+        <div style="font-size:13.5px;line-height:1.5;color:#727a83">Gebaseerd op de zoekintenties in de briefing. Volgorde bepalen we met zoekvolume-data voordat we schrijven.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1200}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

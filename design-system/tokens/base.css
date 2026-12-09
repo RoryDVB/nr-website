@@ -1,0 +1,9 @@
+/* NextRound — light base resets & element defaults. */
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font:var(--text-body-md);color:var(--text-body);background:var(--surface-page);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,h4,h5,h6,p,figure{margin:0}
+a{color:var(--text-link);text-decoration:none;transition:color var(--dur-fast) var(--ease-standard)}
+a:hover{color:var(--text-link-hover)}
+img{max-width:100%;display:block}
+::selection{background:var(--teal-200);color:var(--ink-950)}
+:focus-visible{outline:none;box-shadow:var(--ring-focus);border-radius:var(--radius-xs)}

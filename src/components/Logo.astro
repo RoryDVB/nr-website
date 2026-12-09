@@ -1,0 +1,15 @@
+---
+// Inline NextRound-logo. Letters volgen `color` (currentColor), de middenbalk blijft altijd teal #20B6B3.
+// variant: 'lijn' (horizontaal) | 'mark' (NR) | 'gestapeld'
+import lijn from '../assets/brand/logo-lijn.svg?raw';
+import mark from '../assets/brand/logo-mark.svg?raw';
+import gestapeld from '../assets/brand/logo-gestapeld.svg?raw';
+interface Props { variant?: 'lijn' | 'mark' | 'gestapeld'; height?: number; class?: string }
+const { variant = 'lijn', height = 28, class: cls } = Astro.props;
+const svg = { lijn, mark, gestapeld }[variant];
+---
+<span class:list={['nr-logo', cls]} style={`--h:${height}px`} set:html={svg} />
+<style>
+  .nr-logo{display:inline-flex;line-height:0}
+  .nr-logo :global(svg){height:var(--h);width:auto}
+</style>

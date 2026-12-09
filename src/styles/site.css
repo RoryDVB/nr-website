@@ -1,0 +1,41 @@
+/* Site-specifieke tokens bovenop het design system.
+   Het design system zelf passen we niet aan. Alles hieronder is een toevoeging voor deze website. */
+:root{
+  /* Merkverloop van de huidige knoppen (nextroundboxing.com): goud naar helder cyaan. */
+  --brand-gradient: linear-gradient(90deg, #ffbd2c 0%, #0af0ff 100%);
+  --brand-cyan: #0af0ff;
+  --frame-width: 2px;
+  --radius-media: var(--radius-xl);
+}
+
+/* Knoppen: overgenomen van de huidige site. Pil-vorm, géén pijltjes of iconen. */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:52px;padding:0 28px;border-radius:var(--radius-pill);
+  font:var(--fw-semibold) var(--fs-base)/1 var(--font-sans);letter-spacing:var(--ls-snug);
+  text-decoration:none;white-space:nowrap;cursor:pointer;border:0;
+  transition:background var(--dur-fast) var(--ease-standard),transform var(--dur-fast) var(--ease-standard),box-shadow var(--dur-base) var(--ease-standard);
+}
+.btn:active{transform:translateY(1px)}
+.btn--primary{background:var(--color-secondary);color:var(--color-secondary-contrast)}
+.btn--primary:hover{background:var(--color-secondary-hover);color:var(--color-secondary-contrast)}
+/* Secundair: 2px verlooprand (goud naar cyaan), donkere of lichte vulling. */
+.btn--outline{
+  border:var(--frame-width) solid transparent;
+  background:linear-gradient(var(--btn-fill,var(--ink-950)),var(--btn-fill,var(--ink-950))) padding-box,var(--brand-gradient) border-box;
+  color:var(--btn-text,var(--ink-0));
+}
+.btn--outline:hover{--btn-fill:var(--ink-800);color:var(--btn-text,var(--ink-0))}
+.btn--outline.on-light{--btn-fill:var(--ink-0);--btn-text:var(--ink-950)}
+.btn--outline.on-light:hover{--btn-fill:var(--ink-50)}
+
+/* Mediakader: zelfde verlooprand als de knoppen, voor video's en beelden. */
+.media-frame{
+  padding:var(--frame-width);border-radius:var(--radius-media);
+  background:var(--brand-gradient);box-shadow:0 24px 60px rgba(10,240,255,.12),0 12px 32px rgba(255,189,44,.10);
+}
+.media-frame > video,.media-frame > img,.media-frame > picture img{
+  display:block;width:100%;height:auto;border-radius:calc(var(--radius-media) - var(--frame-width));background:var(--ink-900);
+}
+
+.container{width:min(100% - 40px,var(--container-max));margin-inline:auto}

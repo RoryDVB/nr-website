@@ -1,0 +1,10 @@
+/* NextRound — Canaro (René Bieder). Geometric sans, the sole brand typeface. */
+@font-face{font-family:"Canaro";src:url("../assets/fonts/Canaro-ExtraLight.otf") format("opentype");font-weight:200;font-style:normal;font-display:swap}
+@font-face{font-family:"Canaro";src:url("../assets/fonts/Canaro-Light.otf") format("opentype");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"Canaro";src:url("../assets/fonts/Canaro-Book.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Canaro";src:url("../assets/fonts/Canaro-BookItalic.otf") format("opentype");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Canaro";src:url("../assets/fonts/Canaro-Medium.otf") format("opentype");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Canaro";src:url("../assets/fonts/Canaro-SemiBold.otf") format("opentype");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Canaro";src:url("../assets/fonts/Canaro-Bold.otf") format("opentype");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Canaro";src:url("../assets/fonts/Canaro-ExtraBold.otf") format("opentype");font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:"Canaro";src:url("../assets/fonts/Canaro-Black.otf") format("opentype");font-weight:900;font-style:normal;font-display:swap}

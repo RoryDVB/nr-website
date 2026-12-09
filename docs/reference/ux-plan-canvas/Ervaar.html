@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Ervaar NextRound</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/nextround/styles.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.lbl{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#177c7a}
+.st{display:flex;gap:12px;font-size:14px;line-height:1.45;color:#343b42}
+.st b.n{flex:0 0 26px;height:26px;border-radius:8px;background:#050607;color:#ffffff;font-size:12px;display:flex;align-items:center;justify-content:center}
+.hs{width:26px;height:26px;border-radius:999px;background:#ffbd2b;color:#050607;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px rgba(255,189,43,.3)}
+</style>
+</helmet>
+<div style="width:1800px;box-sizing:border-box;background:#ffffff;font-family:Canaro, sans-serif;color:#050607;padding:64px 72px">
+  <div class="lbl">Ervaar NextRound</div>
+  <h1 style="margin:10px 0 8px;font-size:40px;line-height:1.1;font-weight:900">Speed Challenge en softwaredemo</h1>
+  <p style="margin:0 0 30px;font-size:16px;line-height:1.55;color:#4f575f;max-width:1100px">Speel hem hieronder in Play-modus: druk op Start en tik 10 seconden zo vaak mogelijk op de bokszak. Zo voelt het onderdeel straks op de site, alleen dan in de echte Group App-stijl.</p>
+
+  <div style="display:grid;grid-template-columns:minmax(0, 1.35fr) minmax(0, 1fr);gap:40px;align-items:start">
+    <div style="background:#050607;border-radius:20px;padding:26px;color:#ffffff;display:flex;flex-direction:column;gap:18px">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9aa1a9">NextRound Speed Challenge</span><b style="font-size:20px">{{status}}</b></div>
+        <div style="width:96px;height:96px;border-radius:999px;border:6px solid #20b6b3;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900">{{clock}}</div>
+      </div>
+      <div style="display:flex;gap:22px;align-items:flex-end">
+        <div style="flex:1 1 0;min-width:0;height:260px;background:#101418;border-radius:14px;padding:16px 16px 0;box-sizing:border-box;display:flex;align-items:flex-end;justify-content:space-around">
+          <sc-for list="{{bars}}" as="b" hint-placeholder-count="6">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end">
+              <span style="font-size:13px;font-weight:800">{{b.val}}</span>
+              <div style="width:40px;height:{{b.h}}px;background:{{b.c}};border-radius:6px 6px 0 0;transition:height .1s"></div>
+              <span style="font-size:12px;color:#c1c6cc;padding-bottom:10px;font-weight:{{b.w}}">{{b.name}}</span>
+            </div>
+          </sc-for>
+        </div>
+        <button type="button" onClick="{{hit}}" aria-label="Bokszak: tik zo vaak mogelijk" style="flex:0 0 150px;height:260px;border:0;background:transparent;padding:0;cursor:pointer">
+          <svg viewBox="0 0 150 260" style="width:150px;height:260px;display:block" aria-hidden="true">
+            <line x1="75" y1="0" x2="75" y2="34" stroke="#727a83" stroke-width="3"></line>
+            <rect x="30" y="34" width="90" height="210" rx="42" fill="#1c2126" stroke="{{bagStroke}}" stroke-width="4"></rect>
+            <rect x="30" y="120" width="90" height="16" fill="#20b6b3"></rect>
+            <text x="75" y="200" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="800" font-family="Canaro, sans-serif">TIK</text>
+          </svg>
+        </button>
+      </div>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+        <button type="button" onClick="{{start}}" style="background:#ffbd2b;color:#050607;border:0;font-family:inherit;font-weight:800;font-size:16px;padding:14px 26px;border-radius:12px;cursor:pointer">{{startLabel}}</button>
+        <span style="font-size:14px;color:#c1c6cc">{{result}}</span>
+      </div>
+      <div style="border-top:1px solid #343b42;padding-top:16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+        <span style="flex:1 1 360px;font-size:15px;line-height:1.5">Stel je voor dat jouw leden dit ervaren. Maar dan met echte stoten, live prestaties en teamchallenges.</span>
+        <span style="border:1.5px solid #20b6b3;color:#20b6b3;font-weight:700;padding:11px 16px;border-radius:12px;font-size:14px">Ontdek groepslessen</span>
+        <span style="background:#20b6b3;color:#050607;font-weight:800;padding:12px 16px;border-radius:12px;font-size:14px">Ontwerp jouw Boxing Zone</span>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="lbl">Zo werkt het op de site</div>
+      <div class="st"><b class="n">1</b><span>Bokszak en scorebord verschijnen. Op desktop wordt de cursor een bokshandschoen.</span></div>
+      <div class="st"><b class="n">2</b><span>Start, 3 seconden aftellen, dan 10 seconden tikken. Elke tik geeft een korte stoot- en impactanimatie.</span></div>
+      <div class="st"><b class="n">3</b><span>Vijf virtuele tegenstanders stijgen mee. De rangorde wisselt tijdens het spel.</span></div>
+      <div class="st"><b class="n">4</b><span>Eindscore en positie, daarna opnieuw spelen of de ranglijst bekijken.</span></div>
+      <div class="lbl" style="margin-top:12px">Ranglijst, veilig</div>
+      <div class="st"><b class="n">✓</b><span>Alleen echte websitescores, nickname vrijwillig, geen e-mail nodig.</span></div>
+      <div class="st"><b class="n">✓</b><span>Woordfilter en een verbergknop voor ongewenste namen.</span></div>
+      <div class="st"><b class="n">✓</b><span>Botbescherming en een maximum aantal tikken per seconde, gecontroleerd op de server.</span></div>
+      <div class="st"><b class="n">✓</b><span>Duidelijke tekst: de game meet geen echte slagkracht.</span></div>
+      <div style="background:#fff8e8;border:1px solid #ffd15f;color:#5f4005;font-size:13.5px;line-height:1.5;padding:12px 14px;border-radius:10px;margin-top:6px"><b>Let op:</b> de game trekt ook sporters zonder gym. Daarom staat de brug naar groepslessen en de Concept Studio direct onder de score, en tellen we spelers niet als lead.</div>
+    </div>
+  </div>
+
+  <div style="margin-top:56px;display:grid;grid-template-columns:minmax(0, 1.35fr) minmax(0, 1fr);gap:40px;align-items:start">
+    <div style="background:#1c2126;border-radius:28px;padding:18px">
+      <div style="background:#050607;border-radius:16px;padding:20px;color:#ffffff;display:flex;flex-direction:column;gap:14px;position:relative">
+        <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:16px">Training App · Workout: Power Rounds</b><span style="font-size:22px;font-weight:900;color:#20b6b3">02:45</span></div>
+        <div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:12px">
+          <div style="background:#101418;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;color:#9aa1a9">Kracht</span><b style="font-size:26px">[waarde]</b></div>
+          <div style="background:#101418;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;color:#9aa1a9">Snelheid</span><b style="font-size:26px">[waarde]</b></div>
+          <div style="background:#101418;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;color:#9aa1a9">Intensiteit</span><b style="font-size:26px">[waarde]</b></div>
+        </div>
+        <div style="background:#101418;border-radius:12px;padding:14px;font-size:13px;color:#c1c6cc">Persoonlijke feedback en record van vorige sessie</div>
+        <span class="hs" style="position:absolute;top:12px;right:110px">1</span>
+        <span class="hs" style="position:absolute;top:58px;left:8px">2</span>
+        <span class="hs" style="position:absolute;bottom:12px;right:12px">3</span>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="lbl">Softwaredemo met uitleg per onderdeel</div>
+      <h2 style="margin:0;font-size:26px;font-weight:900;line-height:1.15">Klik op een punt, lees wat het betekent voor sporter én club</h2>
+      <div style="border:1px solid #dcdfe3;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.5;color:#343b42">
+        <b style="color:#050607;font-size:15px">2 · Kracht, snelheid en intensiteit</b>
+        <span><b>Wat doet dit:</b> meet elke stoot live via de sensor.</span>
+        <span><b>Wat merkt de sporter:</b> direct zien of hij harder of sneller wordt.</span>
+        <span><b>Voordeel voor de club:</b> meetbare progressie houdt leden langer gemotiveerd.</span>
+      </div>
+      <div style="font-size:14px;line-height:1.5;color:#4f575f">Nagebouwde schermen met demodata, los van de echte app en zonder klantgegevens. We tonen alleen functies die nu bestaan. De Group App-demo werkt hetzelfde, met live team- en head-to-head-scores.</div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1800,"height":1420}}'>
+class Component extends DCLogic {
+  componentWillUnmount() { this.stop(); }
+  stop() {
+    if (this._iv) { clearInterval(this._iv); this._iv = null; }
+    if (this._to) { clearTimeout(this._to); this._to = null; }
+  }
+  begin() {
+    var self = this;
+    var rates = [0.52, 0.6, 0.68, 0.74, 0.82];
+    var t0 = Date.now();
+    this.setState({ phase: 'play', left: 10 });
+    this._iv = setInterval(function () {
+      var s = self.state || {};
+      var bots = (s.bots || [0, 0, 0, 0, 0]).map(function (v, i) { return v + (Math.random() < rates[i] ? 1 : 0); });
+      var left = Math.max(0, 10 - (Date.now() - t0) / 1000);
+      if (left <= 0) { self.stop(); self.setState({ bots: bots, left: 0, phase: 'done' }); }
+      else { self.setState({ bots: bots, left: left }); }
+    }, 100);
+  }
+  renderVals() {
+    var self = this;
+    var s = this.state || {};
+    var phase = s.phase || 'idle';
+    var score = s.score || 0;
+    var bots = s.bots || [0, 0, 0, 0, 0];
+    var names = ['Jij', 'Sanne', 'Mo', 'Lisa', 'Daan', 'Kim'];
+    var colors = ['#20b6b3', '#2f7de1', '#ffbd2b', '#1eb980', '#e5484d', '#9aa1a9'];
+    var all = [score].concat(bots);
+    var max = Math.max(40, Math.max.apply(null, all));
+    var bars = all.map(function (v, i) {
+      return { name: names[i], val: v, c: colors[i], w: i === 0 ? 800 : 400, h: Math.round(v / max * 180) + 4 };
+    });
+    var rank = 1 + bots.filter(function (b) { return b > score; }).length;
+    var clock = phase === 'count' ? String(s.count) : phase === 'play' ? (s.left || 0).toFixed(1) : phase === 'done' ? '0.0' : '10';
+    var status = phase === 'idle' ? 'Klaar voor de start?' : phase === 'count' ? 'Maak je klaar' : phase === 'play' ? 'Tikken!' : 'Plek ' + rank + ' van 6';
+    var result = phase === 'done' ? 'Jij: ' + score + ' stoten. Zet je score op de ranglijst met een nickname.' : 'Speel in Play-modus';
+    return {
+      bars: bars, clock: clock, status: status, result: result,
+      startLabel: phase === 'done' ? 'Opnieuw spelen' : 'Start',
+      bagStroke: phase === 'play' ? '#20b6b3' : '#343b42',
+      start: function () {
+        if (phase === 'count' || phase === 'play') return;
+        self.stop();
+        self.setState({ phase: 'count', count: 3, score: 0, bots: [0, 0, 0, 0, 0] });
+        var n = 3;
+        var tick = function () {
+          n -= 1;
+          if (n <= 0) { self.begin(); }
+          else { self.setState({ count: n }); self._to = setTimeout(tick, 1000); }
+        };
+        self._to = setTimeout(tick, 1000);
+      },
+      hit: function () {
+        var st = self.state || {};
+        if (st.phase === 'play') self.setState({ score: (st.score || 0) + 1 });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

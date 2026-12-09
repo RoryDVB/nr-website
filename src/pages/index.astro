@@ -1,0 +1,16 @@
+---
+// Tijdelijke startpagina. Claude Code vervangt dit door de homepage uit docs/briefing/01-homepage.md.
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+---
+<Base title="NextRound" dark>
+  <main class="container" style="min-height:100vh;display:grid;place-content:center;gap:24px;color:var(--ink-0)">
+    <Logo variant="lijn" height={40} />
+    <p style="font:var(--text-body-lg)">Setup staat klaar. Zie CLAUDE.md en docs/briefing.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <a class="btn btn--primary" href="#">Ontwerp jouw Boxing Zone</a>
+      <a class="btn btn--outline" href="#">Plan een demo</a>
+    </div>
+  </main>
+</Base>
+<style is:global>body.is-dark{background:var(--ink-950)}</style>

@@ -1,0 +1,20 @@
+---
+import '../styles/global.css';
+interface Props { title: string; description?: string; dark?: boolean }
+const { title, description = 'Interactieve boxing zones voor fitnessclubs.', dark = false } = Astro.props;
+---
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/png" href="/brand/app-icon.png" />
+    <link rel="preload" href="/fonts/Canaro-Book.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/Canaro-Black.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body class:list={[{ 'is-dark': dark }]}>
+    <slot />
+  </body>
+</html>

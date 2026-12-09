@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Ideeencheck</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/nextround/styles.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.row{display:grid;grid-template-columns:270px minmax(0, 1fr) minmax(0, 1.25fr) 230px;gap:28px;padding:20px 0;border-top:1px solid #dcdfe3;font-size:14px;line-height:1.5;color:#343b42}
+.idea{font-size:17px;font-weight:800;color:#050607;line-height:1.25}
+.chip{display:inline-flex;align-self:flex-start;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;margin-top:8px}
+.ok{background:#20b6b3;color:#050607}
+.alt{background:#ffbd2b;color:#050607}
+.no{background:#050607;color:#ffffff}
+.eff{font-weight:800;color:#050607}
+</style>
+</helmet>
+<div style="width:1440px;box-sizing:border-box;background:#ffffff;font-family:Canaro, sans-serif;color:#050607;padding:64px 72px">
+  <div style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#177c7a;font-weight:700">Ideeëncheck</div>
+  <h1 style="margin:10px 0 12px;font-size:40px;line-height:1.1;font-weight:900">Elk idee uit de briefing: zinvol, haalbaar en hoe we het maken</h1>
+  <div style="display:flex;gap:18px;align-items:center;font-size:14px;color:#4f575f;margin-bottom:28px">
+    <span style="display:inline-flex;align-items:center;gap:8px"><span class="chip ok" style="margin:0">Bouwen</span> zoals gevraagd</span>
+    <span style="display:inline-flex;align-items:center;gap:8px"><span class="chip alt" style="margin:0">Anders aanpakken</span> zelfde doel, slimmere route</span>
+    <span style="display:inline-flex;align-items:center;gap:8px"><span class="chip no" style="margin:0">Niet doen</span></span>
+    <span style="margin-left:auto">Inspanning: S · M · L · XL (relatief, geen uren)</span>
+  </div>
+
+  <div class="row" style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#727a83;padding:10px 0">
+    <span>Idee</span><span>Waarom wel of niet</span><span>Ons voorstel</span><span>Inspanning en nodig</span>
+  </div>
+
+  <div class="row">
+    <div style="display:flex;flex-direction:column"><span class="idea">3D-hero: van lege ruimte naar Boxing Zone</span><span class="chip alt">Anders aanpakken</span></div>
+    <span>Het eindbeeld verkoopt: gymeigenaren reageren sterk op hoe hun ruimte eruit kan zien. Live 3D met camerarit, sporters en oplopende scores is wel zwaar op mobiel en duur om geloofwaardig te krijgen.</span>
+    <span>Vooraf gerenderde 3D-animatie die met het scrollen meebeweegt. De checklist (bokszakken, tablets, TV, licht, branding) is een HTML-laag die de volgende stap afspeelt. Mobiel: korte video. Minder animatie of traag internet: stilstaand eindbeeld.</span>
+    <span><span class="eff">L</span> · 3D-modellen of CAD van de producten, renderwerk. De bestaande transformatievideo's zijn een goed startpunt.</span>
+  </div>
+
+  <div class="row">
+    <div style="display:flex;flex-direction:column"><span class="idea">Doeltegels: wat wil jij bereiken?</span><span class="chip ok">Bouwen</span></div>
+    <span>Laat de bezoeker beginnen bij zijn eigen vraagstuk in plaats van bij de techniek. Precies de juiste ingang voor deze doelgroep.</span>
+    <span>Acht tegels. Elke tegel opent een eigen, vindbare pagina én kan direct de Concept Studio starten met dat doel al aangevinkt.</span>
+    <span><span class="eff">S</span> · Per doel een echte case of praktijkvoorbeeld.</span>
+  </div>
+
+  <div class="row">
+    <div style="display:flex;flex-direction:column"><span class="idea">Concept Studio stap 1 tot 3: doelen, situatie, mogelijkheden</span><span class="chip ok">Bouwen</span></div>
+    <span>Neemt echt een deel van het eerste adviesgesprek over en levert betere leads op dan een formulier. Kern van de site.</span>
+    <span>Maximaal vijf vragen, elk met grote klikbare keuzes. De aanbeveling volgt uit vaste regels die NextRound zelf bepaalt, zodat elk advies uit te leggen is. Ook kansen tonen waar de bezoeker nog niet aan dacht.</span>
+    <span><span class="eff">M</span> · Verkoopregels van Tim: hoeveel systemen bij welke ruimte, lesvorm en doel.</span>
+  </div>
+
+  <div class="row">
+    <div style="display:flex;flex-direction:column"><span class="idea">3D Concept Builder</span><span class="chip alt">Anders aanpakken</span></div>
+    <span>Visueel aanpassen is sterk. Een vrij 3D-speelveld levert snel opstellingen op die technisch niet kloppen (rails, ophanging, tablets) en kost veel bouwtijd.</span>
+    <span>Isometrische ruimte in de NextRound-sfeer. Kies uit vaste, realistische opstellingen langs de wand, schuif het aantal systemen, kies lichtkleur, upload je logo. Wisselen tussen PT, groepsles en challenge verandert de scène. Tablets en bokszakken blijven altijd gelijk in aantal.</span>
+    <span><span class="eff">L</span> · Goedgekeurde opstellingen en maatvoering per aantal systemen.</span>
+  </div>
+
+  <div class="row">
+    <div style="display:flex;flex-direction:column"><span class="idea">Eigen ruimtefoto uploaden en AI-visualisatie</span><span class="chip alt">Anders aanpakken</span></div>
+    <span>Beste leadmagneet van de hele site. Live laten genereren is riskant: AI tekent producten nog vaak verkeerd, elke render kost geld, en uploads moeten afgeschermd en gemodereerd worden.</span>
+    <span>Upload is een aanvraag en dus een conversiemoment. Wij maken de visual met AI en checken hem op kloppende producten. Binnen 2 werkdagen in de mail, gekoppeld aan het concept in Odoo.</span>
+    <span><span class="eff">M</span> · Plus handwerk per aanvraag. Afspraak wie de check doet.</span>
+  </div>
+
+  <div class="row">
+    <div style="display:flex;flex-direction:column"><span class="idea">Concept bewaren, heropenen en delen</span><span class="chip ok">Bouwen</span></div>
+    <span>Ondernemers beslissen zelden alleen. Een deelbare link brengt de compagnon of investeerder mee in het gesprek.</span>
+    <span>Resultaat direct zichtbaar zonder account. Bewaren vraagt naam, gymnaam en e-mail. Persoonlijke link en overzicht per mail, contact in Odoo bijgewerkt in plaats van dubbel aangemaakt.</span>
+    <span><span class="eff">M</span> · Teksten voor de bevestigingsmail.</span>
+  </div>
+
+  <div class="row">
+    <div style="display:flex;flex-direction:column"><span class="idea">Speelbare Speed Challenge met ranglijst</span><span class="chip ok">Bouwen</span></div>
+    <span>Maakt de groepsbeleving voelbaar en is deelbaar. Ook bruikbaar op beurzen. Let op: trekt ook sporters zonder gym, dus de brug naar de zakelijke kant moet sterk zijn.</span>
+    <span>Zoals beschreven, op basis van de echte Group App-balken. Ranglijst met nickname, woordfilter, verbergknop voor beheer, botbescherming en een maximum aantal tikken per seconde.</span>
+    <span><span class="eff">M</span> · Design van de Group App-balken en medailles.</span>
+  </div>
+
+  <div class="row">
+    <div style="display:flex;flex-direction:column"><span class="idea">Interactieve demo Training App en Group App</span><span class="chip ok">Bouwen</span></div>
+    <span>Laat zien wat de software echt doet, zonder dat iemand een demo hoeft te plannen.</span>
+    <span>Klikbare nabouw met demodata, geen koppeling met de echte app. Elk onderdeel heeft een uitleg: wat doet het, wat merkt de sporter, wat heeft de club eraan.</span>
+    <span><span class="eff">M</span> · Actuele schermen en een afspraak wie de demo bijwerkt na app-updates.</span>
+  </div>
+
+  <div class="row">
+    <div style="display:flex;flex-direction:column"><span class="idea">Opportunity Explorer met dagplanner</span><span class="chip alt">Anders aanpakken</span></div>
+    <span>Het idee is goed: één zone, de hele dag rendabel. Als losse tool overlapt het met de Concept Studio en de Mogelijkheden-pagina.</span>
+    <span>Dagplanner als blok op Home en Mogelijkheden: ochtend, middag, avond, vrije uren. Per moment een eigen beeld en voorbeelden, zonder beloftes over bezetting of omzet.</span>
+    <span><span class="eff">S</span> · Beeld per moment.</span>
+  </div>
+
+  <div class="row">
+    <div style="display:flex;flex-direction:column"><span class="idea">Eigen pagina per toepassing en zoekintentie</span><span class="chip ok">Bouwen</span></div>
+    <span>Hiermee vinden ondernemers die NextRound nog niet kennen de site. Dit is ook waar Claude Code het verschil maakt.</span>
+    <span>Eén sterke template, per pagina eigen inhoud, case en FAQ met structured data. Starten met ongeveer 12 pagina's, daarna doorbouwen op basis van zoekdata.</span>
+    <span><span class="eff">M</span> · Doorlopend · Input en akkoord per pagina.</span>
+  </div>
+
+  <div class="row">
+    <div style="display:flex;flex-direction:column"><span class="idea">CMS voor marketing</span><span class="chip alt">Anders aanpakken</span></div>
+    <span>Jullie publiceren weinig zelf en de interactieve delen passen niet in CMS-sjablonen.</span>
+    <span>Content als bestanden, blokkenbibliotheek, Claude Code voor nieuwe pagina's. Optioneel een lichte editor voor cases en artikelen.</span>
+    <span><span class="eff">S</span> · Besluit over criterium 12.</span>
+  </div>
+
+  <div class="row">
+    <div style="display:flex;flex-direction:column"><span class="idea">Leads automatisch naar Odoo</span><span class="chip ok">Bouwen</span></div>
+    <span>Zonder goede koppeling is de rest van de site half werk.</span>
+    <span>Server-side via de Odoo-API: contact plus doelen, opstelling, conceptlink, uploads, campagnebron en type aanvraag. Notificatie bij concrete aanvragen.</span>
+    <span><span class="eff">M</span> · API-toegang, velden en pipeline-fases.</span>
+  </div>
+
+  <div class="row" style="border-bottom:1px solid #dcdfe3">
+    <div style="display:flex;flex-direction:column"><span class="idea">Openbare prijs- of winstcalculator</span><span class="chip no">Niet doen</span></div>
+    <span>Staat ook in de briefing als niet bouwen. Een getal zonder context werkt tegen jullie.</span>
+    <span>Het persoonlijke voorstel blijft bij NextRound. De Concept Studio vraagt wel de informatie op die daarvoor nodig is.</span>
+    <span><span class="eff">-</span></span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2400}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
