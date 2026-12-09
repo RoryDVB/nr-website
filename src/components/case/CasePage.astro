@@ -1,0 +1,96 @@
+---
+// Template voor een klantcase (docs/briefing/03-case-ruitersbos.md). Inhoud komt uit src/data/cases.ts.
+import Base from '../../layouts/Base.astro';
+import Section from '../Section.astro';
+import Icon from '../Icon.astro';
+import VideoFrame from '../VideoFrame.astro';
+import VideoReviews from '../reviews/VideoReviews.astro';
+import ReviewBlock from '../reviews/ReviewBlock.astro';
+import CtaBand from '../CtaBand.astro';
+import { videoReviews } from '../../data/reviews';
+import type { Case } from '../../data/cases';
+interface Props { c: Case }
+const { c } = Astro.props;
+const videos = videoReviews.filter((v) => c.videos.includes(v.id));
+const heroVideo = videoReviews.find((v) => v.id === c.heroVideo)!;
+const abs = (p: string) => new URL(p, Astro.site).href;
+const url = abs(Astro.url.pathname);
+// TODO: uploadDate (video's) en datePublished (artikel) toevoegen zodra de publicatiedatum vaststaat.
+const ld = [
+  ...videos.map((v) => ({ '@context': 'https://schema.org', '@type': 'VideoObject', name: `${c.club}: ${v.title.toLowerCase()}`, description: `${v.who} over NextRound.`, thumbnailUrl: abs(v.posterJpg), contentUrl: abs(v.src720), duration: `PT${v.durationSec}S` })),
+  { '@context': 'https://schema.org', '@type': 'Article', headline: c.titel, description: c.seo.description, image: abs(`${c.kaart.beeld}.jpg`), mainEntityOfPage: url, author: { '@type': 'Organization', name: 'NextRound' }, publisher: { '@type': 'Organization', name: 'NextRound' } },
+];
+---
+<Base title={c.seo.title} description={c.seo.description} image={`${c.kaart.beeld}.jpg`}>
+  <Fragment slot="head">{ld.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}</Fragment>
+
+  <section class="case-hero tone-dark" aria-labelledby="case-kop">
+    <div class="container case-hero__in">
+      <div class="case-hero__text">
+        <h1 class="h-xl" id="case-kop">{c.titel}</h1>
+        <p class="lead">{c.intro}</p>
+        <ul class="case-hero__meta">{c.meta.map((m) => <li>{m}</li>)}</ul>
+      </div>
+      <div class="case-hero__video"><VideoFrame video={heroVideo} /></div>
+    </div>
+  </section>
+
+  <Section labelledby="voordelen-kop">
+    <h2 class="sr-only" id="voordelen-kop">Wat het {c.club} oplevert</h2>
+    <ul class="benefits">
+      {c.voordelen.map((v) => (
+        <li><span class="benefits__icon"><Icon name={v.icon} size={28} /></span><h3 class="h-md">{v.titel}</h3><p>{v.tekst}</p></li>
+      ))}
+    </ul>
+  </Section>
+
+  {c.verhaal.map((deel, i) => (
+    <>
+      <Section tone={i % 2 ? 'light' : 'muted'}>
+        <div class:list={['story', { 'story--flip': i % 2 }]}>
+          <div class="story__media">
+            <picture><source srcset={`${deel.beeld}.webp`} type="image/webp" /><img src={`${deel.beeld}.jpg`} alt={deel.alt} width="1080" height="1920" loading="lazy" /></picture>
+          </div>
+          <div class="story__text">
+            {deel.hoofdstukken.map((h) => (<article><h2 class="h-lg">{h.titel}</h2><p class="lead">{h.tekst}</p></article>))}
+          </div>
+        </div>
+      </Section>
+      {i === 0 && c.review && <ReviewBlock reviewId={c.review.id} image={c.review.beeld} imageAlt={c.review.alt} />}
+    </>
+  ))}
+
+  <Section tone="dark" labelledby="woord-kop">
+    <div class="section-head"><h2 class="h-lg" id="woord-kop">De klant aan het woord</h2></div>
+    <VideoReviews videos={videos} />
+  </Section>
+
+  <CtaBand title={c.cta.titel} text={c.cta.tekst} doel={c.cta.doel} />
+</Base>
+<style>
+  .case-hero{padding:calc(72px + var(--space-12)) 0 var(--space-16)}
+  .case-hero__in{display:grid;gap:var(--space-12);align-items:center}
+  .case-hero__text{display:grid;gap:var(--space-5)}
+  .case-hero .lead{color:var(--ink-100)}
+  .case-hero__meta{list-style:none;margin:var(--space-3) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:var(--space-2);font:var(--text-body-sm);color:var(--ink-100)}
+  .case-hero__meta li{padding:var(--space-2) var(--space-4);border:1px solid var(--ink-700);border-radius:var(--radius-pill)}
+  .case-hero__video{width:min(100%,340px);justify-self:center}
+  .benefits{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-10)}
+  .benefits li{display:grid;gap:var(--space-2);align-content:start}
+  .benefits__icon{color:var(--teal-700);margin-bottom:var(--space-3)}
+  .benefits p{font:var(--text-body-lg)}
+  .story{display:grid;gap:var(--space-10)}
+  .story__media img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:var(--radius-xl)}
+  .story__text{display:grid;gap:var(--space-16);align-content:center}
+  .story__text article{display:grid;gap:var(--space-5)}
+  @media (min-width:768px){.benefits{grid-template-columns:repeat(3,1fr);gap:var(--space-12)}}
+  @media (min-width:1024px){
+    .case-hero{padding:calc(72px + var(--space-20)) 0 var(--space-24)}
+    .case-hero__in{grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:var(--space-20)}
+    .case-hero__video{justify-self:end}
+    .story{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--space-20);align-items:start}
+    .story__media{position:sticky;top:112px}
+    .story--flip .story__media{order:2}
+    .story__text{gap:var(--space-24);padding-block:var(--space-10)}
+  }
+</style>
