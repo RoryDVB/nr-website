@@ -28,6 +28,7 @@ Overzicht, ontwerprichting en gedeelde componenten: `docs/briefing/00-overzicht.
 - **Merkkleuren:** ink `#050607`, teal `#20B6B3`, goud `#FFBD2B`, wit. Het goud-naar-cyaan verloop (`--brand-gradient`) alleen voor knoprandjes en mediakaders. Rood nooit als merkkleur, alleen in scores.
 - **Lettertype:** alleen Canaro (woff2 in `public/fonts/`). Koppen ExtraBold/Black met strakke tracking, tekst Book.
 - **Logo:** gebruik `src/components/Logo.astro` (inline SVG, letters volgen `color`, middenbalk blijft teal). Geen PNG-logo's in de layout.
+- **Feiten:** NextRound draait bij meer dan 450 clubs in 12 landen. Gebruik nooit de oude cijfers (250 of 400).
 - **Copy:** Nederlands, je-vorm, direct en menselijk. Geen em-dashes. Geen buzzwords. Geen verzonnen cijfers, reviews of quotes: alleen echte namen en verhalen. Onbevestigde cijfers als `[placeholder]` laten staan en melden.
 - **Product realistisch tonen:** bokszakken hangen aan een rail dicht langs de zijwand, aan korte kettingen. Naast/achter elke bokszak hangt een tablet aan de muur (iPad-achtig, ronde hoeken), nooit op een standaard. Eén tablet per bokszak, altijd. Een TV kan een teamchallenge-dashboard tonen met live data per zak (hits, force, speed, intensity) plus totalen.
 - **Performance:** mobiel eerst. Video's met `preload="none"` en poster. Afbeeldingen als webp met jpg-fallback. Animeer alleen `transform` en `opacity`. Respecteer `prefers-reduced-motion`.
@@ -37,6 +38,7 @@ Overzicht, ontwerprichting en gedeelde componenten: `docs/briefing/00-overzicht.
 
 - `src/styles/` tokens (design system) + `site.css` (site-aanvullingen: knoppen, mediakader, container)
 - `src/components/Logo.astro` logo-component
+- `src/components/CircuitBackground.astro` geanimeerd circuitpatroon van de bokszak, alleen voor de Concept Studio-sectie op de homepage
 - `public/fonts/` Canaro woff2
 - `public/brand/` logo's (SVG en PNG) en app-icoon
 - `public/media/cases/ruitersbos/` gecomprimeerde video's, posters en stills

@@ -10,7 +10,7 @@ De klant wil dat de gym tijdens het scrollen wordt "verbouwd": van een lege ruim
 
 We hebben eerder een animatie gemaakt die precies dit verhaal vertelt. Gebruik die als art direction:
 
-- Referentievideo: `docs/reference/hero-animatie/gym-transformatie-v10-referentie-720.mp4` (15 sec, vierkant)
+- Referentievideo: `docs/reference/hero-animatie/gym-transformatie-v10-referentie-720.mp4` (15 sec, vierkant). Versie v11 is inhoudelijk gelijk aan v10, dit is de referentie.
 - Stills per fase: `docs/reference/hero-animatie/01-...jpg` t/m `10-...jpg`
 
 Wat je ziet: een hal in één-punts perspectief (gang naar achteren). Grijs en leeg, tl-balken aan het plafond. Daarna tekenen teal neonlijnen zich over de vloer en wanden, verschijnen bokszakken aan rails langs beide zijwanden, verschijnt een TV met live scores op de achterwand, gaan verticale ledstrips aan en eindigt het in een donkere, strakke Boxing Zone met het NR-logo op de achterwand.
@@ -25,7 +25,7 @@ Lagen, van achter naar voren:
 
 1. **Ruimte**: achterwand, plafond, vloer, twee zijwanden met verticale wandpanelen. Start in koel grijs (leeg, wat stoffig, tl-licht), eindigt in ink met diepte.
 2. **Plafondlicht**: tl-balken die in perspectief naar achteren lopen. Starten flauw, eindigen helder wit met lichte gloed.
-3. **Neonlijnen**: teal lijnen langs de randen van vloer, wanden en plafond. Tekenen zichzelf (stroke-dashoffset).
+3. **Neonlijnen**: teal lijnen langs de randen van vloer, wanden en plafond. Tekenen zichzelf (stroke-dashoffset). Voor het gevoel van "stroom die erin komt" mag je de pulstaal van de circuitachtergrond lenen (een kort lichtsegment dat over een lijn loopt), maar het circuitpatroon zelf komt niet in de hero.
 4. **Rails en bokszakken**: per zijwand een rail dicht langs de muur, bokszakken aan korte kettingen. Gebruik de vrijstaande productfoto `public/media/product/nr-bokszak.webp` (transparant), geschaald op diepte. Desktop 4 per kant, mobiel 2 per kant. Zakken zakken kort in en schommelen licht uit.
 5. **Tablets**: naast elke bokszak een tablet aan de wand (afgeronde hoeken), die oplicht met een mini-dashboard in teal. Eén tablet per zak.
 6. **TV op de achterwand**: gaat aan met een teamchallenge-dashboard in HTML (zie stills 06 en 07): timer, tegels per zak met Hits, Force, Speed, Intensity, en een gemarkeerde totaal-tegel. Cijfers tellen live op.
@@ -47,6 +47,16 @@ Pin de hero ongeveer 400 tot 500vh op desktop en 250vh op mobiel, met `scrub` zo
 
 Bij stap 0 staat de grote H1 plus een korte intro ("Vernieuw je trainingsaanbod, daag je leden uit en ontdek nieuwe mogelijkheden voor jouw fitnessclub.") en de twee knoppen: "Ontwerp jouw Boxing Zone" en "Ontdek de mogelijkheden". In het eindbeeld komen de knoppen terug. Daarna ontpint de sectie en scrol je normaal door.
 
+### Leesbaarheid van H1, tekst en knoppen
+
+De scène is decor. De H1, de introtekst eronder en de knoppen moeten op elk moment goed leesbaar zijn, vooral op mobiel. Regels:
+
+- **Desktop (vanaf 1024px):** tekstkolom links (max. ±560px breed), het verdwijnpunt van de gang ligt rechts van het midden (±62% van de breedte), zodat de drukke kern van de scène niet achter de tekst valt. Links een zachte scrim: verloop van ink op ±85% dekking naar transparant over ongeveer de helft van de breedte.
+- **Mobiel:** de scène vult het bovenste deel van het scherm (±55svh), de tekst staat onderin. Daar een scrim van transparant naar ink op ±92% dekking. H1 rond `clamp(2.25rem, 9vw, 3rem)`, intro maximaal drie regels, knoppen onder elkaar op volle breedte en minimaal 52px hoog. Gebruik `svh`, niet `vh`, zodat de adresbalk niets laat verspringen. Houd rekening met de safe area onderin.
+- **Contrast:** body-tekst minimaal 4.5:1 en de H1 minimaal 3:1 tegen de scrim, gemeten op het lichtste moment van de scène. Een tekstschaduw is geen vervanging voor de scrim. Geen felle elementen (tl-licht, TV, ledstrips) direct achter de tekst.
+- **Tekst tijdens het scrollen:** bij stap 0 staan H1, intro en knoppen. Zodra de opbouw begint, schuift dat blok rustig weg en verschijnt per stap één korte regel op dezelfde plek. In het eindbeeld komen een kop en de twee knoppen terug. Er staat nooit tekst over tekst.
+- **Checklist:** het paneel mag de tekst nooit raken. Desktop rechtsonder of rechtsboven, mobiel als smalle stippenbalk boven de knoppen.
+
 ### Checklist-laag
 
 Over de scène een compact paneel "Jouw Boxing Zone" met vijf vinkjes: Bokszakken, Tablets, TV met live scores, Verlichting, Eigen branding. Vinkjes gaan aan terwijl je scrolt. Elk item is klikbaar en scrolt naar die stap. Op mobiel wordt het een smalle balk onderaan met vijf stippen.
@@ -61,7 +71,7 @@ Over de scène een compact paneel "Jouw Boxing Zone" met vijf vinkjes: Bokszakke
 
 ## 2. Bewijsbalk
 
-Witte balk direct na de hero: "[aantal] clubs werken met NextRound" plus namen of logo's (Fysiotherapie Ruitersbos, Robby's Coaching, verder `[clublogo]`). Aantal blijft placeholder tot de klant het bevestigt.
+Witte balk direct na de hero: "Meer dan 450 clubs in 12 landen werken met NextRound" plus namen of logo's (Fysiotherapie Ruitersbos, Robby's Coaching, verder `[clublogo]` tot de klant logo's aanlevert). Het getal mag optellen bij binnenkomst in beeld (eenmalig, kort).
 
 ## 3. Doeltegels: "Wat wil jij bereiken?"
 
@@ -91,7 +101,9 @@ Kop "Clubs die het al doen". De twee Ruitersbos-video's in `VideoFrame` met grad
 
 Drie opstellingen als visuele kaarten: 4 systemen langs één wand, 9 systemen op twee wanden (zoals Robby's Coaching), eigen logo en lichtkleur. Gebruik varianten van de hero-scène of de isometrische tekening uit de Concept Studio, zodat de stijl één geheel blijft.
 
-## 8. Concept Studio-blok
+## 8. Concept Studio-blok (met circuitachtergrond)
+
+Dit is de enige sectie met de geanimeerde circuitachtergrond: het patroon van de NextRound-bokszak, met teal pulsen die over de lijnen lopen. Component: `src/components/CircuitBackground.astro`, sectieklasse `.has-circuit` (ink-achtergrond). Het midden is uitgespaard met een radiaal masker, dus zet kop, tekst en knop gecentreerd in het midden. Bron en demo: `docs/reference/circuit-achtergrond/`. Gebruik het patroon nergens anders, zodat het bijzonder blijft.
 
 Groot `CtaBand`: "Ontwerp jouw Boxing Zone". Tekst: "Kies je doelen, zie wat past en stel je eigen concept samen. Zonder account, in een paar minuten." Knop "Start de Concept Studio".
 

@@ -1,0 +1,36 @@
+---
+// Geanimeerd circuitpatroon van de NextRound-bokszak, als subtiele sectie-achtergrond.
+// Gebruik: alleen in één sectie (zie docs/briefing/01-homepage.md, sectie 8).
+// De ouder moet `position: relative; isolation: isolate; overflow: hidden` hebben (of gebruik <section class="has-circuit">).
+// Midden is uitgespaard met een radiaal masker, zodat koppen en knoppen leesbaar blijven.
+import svg from '../assets/brand/circuit-pattern.svg?raw';
+interface Props { opacity?: number; clear?: number }
+// clear = hoe groot het rustige midden is (percentage van het masker), standaard 55
+const { opacity = 0.9, clear = 55 } = Astro.props;
+---
+<div class="circuit" aria-hidden="true" style={`--circuit-opacity:${opacity};--circuit-clear:${clear}%`} set:html={svg} data-circuit />
+<style>
+  .circuit{
+    position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:var(--circuit-opacity);
+    -webkit-mask-image:radial-gradient(ellipse at center,transparent 0%,#000 var(--circuit-clear));
+            mask-image:radial-gradient(ellipse at center,transparent 0%,#000 var(--circuit-clear));
+  }
+  .circuit :global(svg){width:100%;height:100%;display:block}
+  /* Pauzeer alle animaties zolang de sectie buiten beeld is (scheelt CPU op mobiel). */
+  .circuit.is-paused :global(*){animation-play-state:paused !important}
+  @media (max-width: 767px){
+    /* Op mobiel staat tekst vaak over de volle breedte: masker iets ruimer en patroon iets zachter. */
+    .circuit{opacity:calc(var(--circuit-opacity) * .7);
+      -webkit-mask-image:radial-gradient(ellipse 90% 70% at center,transparent 0%,#000 75%);
+              mask-image:radial-gradient(ellipse 90% 70% at center,transparent 0%,#000 75%)}
+  }
+</style>
+<script>
+  const els = document.querySelectorAll<HTMLElement>('[data-circuit]');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) e.target.classList.toggle('is-paused', !e.isIntersecting);
+    }, { rootMargin: '100px' });
+    els.forEach((el) => { el.classList.add('is-paused'); io.observe(el); });
+  }
+</script>

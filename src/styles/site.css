@@ -39,3 +39,6 @@
 }
 
 .container{width:min(100% - 40px,var(--container-max));margin-inline:auto}
+
+/* Sectie met circuitachtergrond (CircuitBackground.astro). */
+.has-circuit{position:relative;isolation:isolate;overflow:hidden;background:var(--ink-950);color:var(--ink-0)}

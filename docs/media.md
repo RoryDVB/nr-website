@@ -59,3 +59,7 @@ Bron: de Meta-advertenties "NextRoundAD7-v2" (trainer) en "Video 8 sporter revie
 ## Fonts (`public/fonts/`)
 
 Canaro in negen gewichten als woff2 (omgezet uit de OTF's van het design system, ±30 KB per gewicht). Preload alleen Book en Black.
+
+## Circuitachtergrond (`src/assets/brand/circuit-pattern.svg`)
+
+Het printpatroon van de bokszak als geanimeerde SVG (grijze lijnen, teal pulsen, pure CSS-animatie, ±85 KB inline). Gebruik via `src/components/CircuitBackground.astro`. Pauzeert buiten beeld en staat stil bij `prefers-reduced-motion`. Origineel en demo: `docs/reference/circuit-achtergrond/nextround-circuit-achtergrond-demo.html`. Alleen in één sectie gebruiken.

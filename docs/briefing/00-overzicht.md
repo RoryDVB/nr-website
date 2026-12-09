@@ -55,9 +55,13 @@ Ambitieus, filmisch en zelfverzekerd. Denk aan een premium tech-merk, niet aan e
 - SEO: per pagina title, description, canonical, Open Graph. Sitemap staat al aan (`@astrojs/sitemap`).
 - Analytics: nog niet koppelen. Wel per belangrijke actie een `window.dataLayer?.push({ event: '...' })` zodat GTM later kan meeluisteren.
 
+## Bevestigde feiten
+
+- NextRound draait bij meer dan 450 clubs in 12 landen (bevestigd 9 december 2026). Schrijf het zo: "Meer dan 450 clubs in 12 landen". De oude cijfers van de huidige site (250 en 400) niet meer gebruiken.
+- De site is in het Nederlands. Engels en Duits komen later, de structuur houdt daar rekening mee.
+
 ## Open punten bij de klant (niet zelf invullen)
 
-- Aantal clubs dat met NextRound werkt (de huidige site noemt zowel 250 als 400, dus nog bevestigen).
 - Logo's van klanten voor de logobalk.
 - Verkoopregels voor de aanbeveling in de Concept Studio (hoeveel systemen bij welke ruimte en lesvorm).
 - Akkoord op quotes en teksten van Ruitersbos.
