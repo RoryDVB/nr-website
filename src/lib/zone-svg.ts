@@ -1,7 +1,7 @@
 // Isometrische Boxing Zone als SVG. Gebruikt door de Concept Builder (in de browser) en de homepage (bij de build).
 // Vaste, realistische opstellingen: zakken aan een rail dicht langs de wand, korte kettingen,
 // één tablet per zak aan de muur, TV aan de kopse wand. Kleuren: src/styles/scenes.css.
-import type { Concept } from './concept';
+import type { Concept } from './concept.ts';
 
 type Cfg = Pick<Concept, 'n' | 'w' | 'l' | 'mo'> & { logo?: string };
 const C = Math.cos(Math.PI / 6), S = 0.5, H = 2.6, D = 3.4, VW = 800, VH = 560;

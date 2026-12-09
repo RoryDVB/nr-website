@@ -1,0 +1,26 @@
+// Loopt de Concept Studio door en maakt per stap een screenshot. node scripts/walk-studio.mjs [breedte]
+import { chromium } from 'playwright-core';
+const w = Number(process.argv[2] || 1440), base = process.env.BASE || 'http://localhost:4322';
+const browser = await chromium.launch({ channel: 'chrome' });
+const page = await browser.newPage({ viewport: { width: w, height: w < 500 ? 844 : 900 } });
+const errors = []; page.on('pageerror', (e) => errors.push(String(e))); page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+const shot = (n) => page.screenshot({ path: `shots/studio-${w}-${n}.png` });
+await page.goto(base + '/concept-studio?doel=daluren-benutten');
+console.log('doel aan:', await page.isChecked('input[value="daluren"]'));
+await page.check('input[value="groepslessen"]', { force: true }); await shot(1);
+await page.click('[data-step="1"] [data-next]');
+await page.check('input[value="fysio"]', { force: true }); await page.fill('#m2', '120'); await shot(2);
+await page.click('[data-step="2"] [data-next]'); await shot(3);
+await page.click('[data-step="3"] [data-next]');
+await page.click('[data-n="1"]'); await page.check('input[name="l"][value="goud"]', { force: true }); await page.check('input[name="mo"][value="challenge"]', { force: true }); await shot(4);
+const counts = await page.evaluate(() => [document.querySelectorAll('.z-bag').length, document.querySelectorAll('.z-tablet').length]);
+console.log('zakken/tablets:', counts);
+await page.click('[data-step="4"] [data-next]'); await shot(5);
+const url = page.url(); const before = await page.textContent('[data-summary]');
+await page.click('[data-step="5"] [data-next]');
+await page.fill('#cs-naam', 'Test'); await page.fill('#cs-gym', 'Testgym'); await page.fill('#cs-email', 'test@example.com'); await page.check('[data-vis]');
+await shot(6); await page.click('[data-save] button[type=submit]'); await shot(7);
+const p2 = await browser.newPage({ viewport: { width: w, height: 900 } }); await p2.goto(url);
+console.log('gedeelde link gelijk:', (await p2.textContent('[data-summary]')) === before, '| stap 5 zichtbaar:', await p2.isVisible('[data-step="5"]'));
+console.log('overflow:', await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), '| fouten:', errors);
+await browser.close();

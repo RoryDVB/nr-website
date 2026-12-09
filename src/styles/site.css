@@ -97,3 +97,6 @@ body{overflow-x:clip}
 /* Voorbeeldtekst: templatetekst die alleen op previews zichtbaar is. Altijd met label en gestippelde rand. */
 .is-voorbeeld{outline:2px dashed var(--amber-500);outline-offset:var(--space-4);border-radius:var(--radius-md)}
 .voorbeeld-label{display:inline-block;justify-self:start;padding:4px 10px;border-radius:var(--radius-pill);background:var(--amber-50);color:var(--ink-950);font:var(--text-label)}
+
+/* base.css zet img op display:block; het hidden-attribuut moet altijd winnen. */
+[hidden]{display:none !important}
