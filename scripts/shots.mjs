@@ -15,10 +15,11 @@ for (const [w, h] of [[390, 844], [768, 1024], [1440, 900]]) {
   page.on('pageerror', (e) => errors.push(String(e)));
   await page.goto(base + path, { waitUntil: 'networkidle' });
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
-  if (overflow) console.log(`  ! horizontale overflow op ${w}px`);
+  if (overflow) console.log(`  ! horizontale overflow op ${w}px:`, await page.evaluate(() => [...document.querySelectorAll('body *')].filter((e) => e.getBoundingClientRect().right > innerWidth + 1 && !e.closest('svg')).slice(0, 6).map((e) => e.tagName + '.' + e.className)));
   if (fr) {
     for (const f of fr.split(',')) {
-      await page.evaluate((f) => scrollTo(0, (document.documentElement.scrollHeight - innerHeight) * f), Number(f));
+      // Waarden tot 1 zijn een fractie van de pagina, daarboven een aantal schermhoogtes (bv. 2.5 = 250vh).
+      await page.evaluate((f) => scrollTo(0, f <= 1 ? (document.documentElement.scrollHeight - innerHeight) * f : (f - 1) * innerHeight), Number(f));
       await page.waitForTimeout(700);
       await page.screenshot({ path: `shots/${name}-${w}-at${f}.png` });
     }

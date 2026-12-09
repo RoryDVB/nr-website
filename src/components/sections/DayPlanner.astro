@@ -1,0 +1,63 @@
+---
+// Dagplanner: dezelfde Boxing Zone op vier momenten. Geen beloftes over bezetting of omzet.
+import Section from '../Section.astro';
+import { heroScene, MOBILE } from '../../lib/scene';
+const momenten = [
+  { id: 'ochtend', label: 'Ochtend', tekst: 'Personal training en begeleide doelgroeplessen.' },
+  { id: 'middag', label: 'Middag', tekst: 'Bedrijfsuitjes, scholen en verenigingen.' },
+  { id: 'avond', label: 'Avond', tekst: 'Groepslessen met live scores en teamchallenges.' },
+  { id: 'vrij', label: 'Vrije uren', tekst: 'Leden trainen zelfstandig met de app en virtuele workouts.' },
+];
+---
+<Section tone="muted" labelledby="dag-kop">
+  <div class="day" data-day data-mood="ochtend">
+    <div class="day__text">
+      <h2 class="h-lg" id="dag-kop">Van de ochtend tot de vrije uren</h2>
+      <div class="day__tabs" role="tablist" aria-label="Moment van de dag">
+        {momenten.map((m, i) => (
+          <button type="button" role="tab" id={`dag-tab-${m.id}`} aria-controls={`dag-${m.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-mood-tab={m.id}>{m.label}</button>
+        ))}
+      </div>
+      {momenten.map((m, i) => (
+        <p class="day__panel lead" role="tabpanel" id={`dag-${m.id}`} aria-labelledby={`dag-tab-${m.id}`} hidden={i !== 0}>{m.tekst}</p>
+      ))}
+    </div>
+    <div class="day__visual scene-mood" aria-hidden="true"><Fragment set:html={heroScene({ ...MOBILE, h: 620, vy: 300, cls: 'scene--day' })} /></div>
+  </div>
+</Section>
+<style>
+  .day{display:grid;gap:var(--space-10);align-items:center}
+  .day__text{display:grid;gap:var(--space-6)}
+  .day__tabs{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+  .day__tabs button{min-height:44px;padding:0 var(--space-5);border-radius:var(--radius-pill);border:1px solid var(--border-strong);background:var(--ink-0);color:var(--text-strong);font:var(--fw-semibold) var(--fs-base)/1 var(--font-sans);cursor:pointer;transition:background var(--dur-base),color var(--dur-base),border-color var(--dur-base),transform var(--dur-fast)}
+  .day__tabs button:hover{border-color:var(--ink-950)}
+  .day__tabs button:active{transform:translateY(1px)}
+  .day__tabs button:focus-visible{border-radius:var(--radius-pill)}
+  .day__tabs button[aria-selected="true"]{background:var(--ink-950);border-color:var(--ink-950);color:var(--ink-0)}
+  .day__panel{min-height:3.3em}
+  .day__visual{border-radius:var(--radius-xl);overflow:hidden;background:var(--ink-950);aspect-ratio:4/3}
+  .day__visual :global(.room--grey){display:none}
+  @media (min-width:1024px){.day{grid-template-columns:5fr 6fr;gap:var(--space-20)}}
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-day]').forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const select = (tab: HTMLButtonElement, focus = false) => {
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')!)!.hidden = !on;
+      });
+      root.dataset.mood = tab.dataset.moodTab;
+      if (focus) tab.focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(t));
+      t.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') select(tabs[(i + 1) % tabs.length], true);
+        if (e.key === 'ArrowLeft') select(tabs[(i - 1 + tabs.length) % tabs.length], true);
+      });
+    });
+  });
+</script>

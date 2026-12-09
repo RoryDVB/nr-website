@@ -1,16 +1,27 @@
 ---
-// Tijdelijk: toont de componenten uit fase 1 en 2. Fase 3 vervangt dit door de homepage.
 import Base from '../layouts/Base.astro';
-import Section from '../components/Section.astro';
-import VideoReviews from '../components/reviews/VideoReviews.astro';
+import Hero from '../components/hero/Hero.astro';
+import ProofBar from '../components/sections/ProofBar.astro';
+import GoalTiles from '../components/sections/GoalTiles.astro';
+import DayPlanner from '../components/sections/DayPlanner.astro';
+import Experience from '../components/sections/Experience.astro';
+import VideoReviewsSection from '../components/sections/VideoReviewsSection.astro';
 import ReviewSlider from '../components/reviews/ReviewSlider.astro';
-import ReviewBlock from '../components/reviews/ReviewBlock.astro';
+import Setups from '../components/sections/Setups.astro';
+import CtaBand from '../components/CtaBand.astro';
+import DemoSection from '../components/sections/DemoSection.astro';
 ---
-<Base title="NextRound">
-  <Section tone="dark">
-    <h1 class="h-lg" style="padding-top:var(--space-20);margin-bottom:var(--space-12)">Clubs die het al doen</h1>
-    <VideoReviews caseLink />
-  </Section>
+<Base
+  title="NextRound: interactieve Boxing Zones voor fitnessclubs"
+  description="Maak van jouw ruimte een interactieve boxing experience. Slimme bokszakken, live scores en teamchallenges. Meer dan 450 clubs in 12 landen werken met NextRound.">
+  <Hero />
+  <ProofBar />
+  <GoalTiles />
+  <DayPlanner />
+  <Experience />
+  <VideoReviewsSection />
   <ReviewSlider />
-  <ReviewBlock reviewId="ruitersbos-voorbeeld" image="/media/cases/ruitersbos/ruitersbos-les-actie" imageAlt="Twee sporters trainen aan een NextRound-bokszak bij Fysiotherapie Ruitersbos" />
+  <Setups />
+  <CtaBand circuit title="Ontwerp jouw Boxing Zone" text="Kies je doelen, zie wat past en stel je eigen concept samen. Zonder account, in een paar minuten." label="Start de Concept Studio" />
+  <DemoSection />
 </Base>

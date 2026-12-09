@@ -1,0 +1,18 @@
+---
+import Section from '../Section.astro';
+import DemoForm from '../DemoForm.astro';
+---
+<Section id="demo" labelledby="demo-kop">
+  <div class="demo">
+    <div class="demo__text">
+      <h2 class="h-lg" id="demo-kop">Liever direct praten?</h2>
+      <p class="lead">Plan een online demo of een gesprek. Je krijgt daarna een persoonlijk voorstel.</p>
+    </div>
+    <DemoForm />
+  </div>
+</Section>
+<style>
+  .demo{display:grid;gap:var(--space-10)}
+  .demo__text{display:grid;gap:var(--space-5);align-content:start}
+  @media (min-width:900px){.demo{grid-template-columns:1fr 1fr;gap:var(--space-20)}}
+</style>

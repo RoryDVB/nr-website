@@ -1,0 +1,35 @@
+---
+// Doeltegels. Elke tegel start de Concept Studio met dat doel aangevinkt.
+import Section from '../Section.astro';
+import Icon from '../Icon.astro';
+import { doelen } from '../../data/doelen';
+---
+<Section id="doelen" labelledby="doelen-kop">
+  <div class="section-head">
+    <h2 class="h-lg" id="doelen-kop">Begin bij je doel, niet bij de techniek</h2>
+    <p class="lead">Wat wil jij bereiken? Kies een doel en zie direct welke Boxing Zone daarbij past.</p>
+  </div>
+  <ul class="goals">
+    {doelen.map((d) => (
+      <li>
+        <a class="goal" href={`/concept-studio?doel=${d.slug}`} data-track="doeltegel">
+          <span class="goal__icon"><Icon name={d.icon} size={26} /></span>
+          <strong>{d.label}</strong>
+          <span>{d.tekst}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Section>
+<style>
+  .goals{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3)}
+  .goal{display:grid;align-content:start;gap:var(--space-2);height:100%;padding:var(--space-5) var(--space-4);border:1px solid var(--border-default);border-radius:var(--radius-lg);background:var(--surface-card);color:var(--text-body);font:var(--text-body-sm);transition:transform var(--dur-base) var(--ease-out),border-color var(--dur-base),box-shadow var(--dur-base)}
+  .goal:hover{transform:translateY(-3px);border-color:var(--teal-500);box-shadow:var(--shadow-md);color:var(--text-body)}
+  .goal:active{transform:translateY(0)}
+  .goal:focus-visible{border-radius:var(--radius-lg)}
+  .goal__icon{color:var(--teal-700);margin-bottom:var(--space-3);transition:transform var(--dur-slow) var(--ease-out)}
+  .goal:hover .goal__icon{transform:translateY(-2px) scale(1.08)}
+  .goal strong{hyphens:auto;overflow-wrap:anywhere;font:var(--fw-extrabold) var(--fs-md)/1.2 var(--font-display);color:var(--text-strong);letter-spacing:var(--ls-snug)}
+  @media (min-width:768px){.goals{gap:var(--space-5)}.goal{padding:var(--space-8) var(--space-6);font:var(--text-body-md)}.goal strong{font-size:var(--fs-xl)}}
+  @media (min-width:1024px){.goals{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>

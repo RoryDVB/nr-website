@@ -1,0 +1,40 @@
+---
+// Bewijsbalk direct na de hero. Het getal telt eenmalig op bij binnenkomst.
+// TODO: [clublogo] vervangen zodra NextRound logo's van klanten aanlevert.
+const namen = ['Fysiotherapie Ruitersbos', "Robby's Coaching"];
+---
+<section class="proof" aria-label="Clubs die met NextRound werken">
+  <div class="container proof__in">
+    <p class="proof__claim">Meer dan <span data-count="450">450</span> clubs in 12 landen werken met NextRound</p>
+    <ul>
+      {namen.map((n) => <li>{n}</li>)}
+      {[1, 2, 3].map(() => <li class="proof__ph">[clublogo]</li>)}
+    </ul>
+  </div>
+</section>
+<style>
+  .proof{border-bottom:1px solid var(--border-subtle);padding-block:var(--space-8)}
+  .proof__in{display:grid;gap:var(--space-5);align-items:center}
+  .proof__claim{font:var(--fw-extrabold) var(--fs-lg)/1.25 var(--font-display);color:var(--text-strong);letter-spacing:var(--ls-snug)}
+  .proof__claim span{font-variant-numeric:tabular-nums}
+  ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-8);font:var(--fw-medium) var(--fs-base)/1.4 var(--font-sans);color:var(--text-muted)}
+  .proof__ph{color:var(--text-faint)}
+  @media (min-width:1024px){.proof__in{grid-template-columns:auto 1fr;gap:var(--space-16)}ul{justify-content:flex-end}}
+</style>
+<script>
+  const el = document.querySelector<HTMLElement>('[data-count]');
+  if (el && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const to = Number(el.dataset.count);
+    new IntersectionObserver(([e], io) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      const t0 = performance.now();
+      const tick = (t: number) => {
+        const p = Math.min(1, (t - t0) / 900);
+        el.textContent = String(Math.round(to * (1 - (1 - p) ** 3)));
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }, { threshold: 1 }).observe(el);
+  }
+</script>
