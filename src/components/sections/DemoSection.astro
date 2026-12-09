@@ -16,8 +16,10 @@ import DemoForm from '../DemoForm.astro';
 </section>
 <style>
   /* Gouden gloed vanuit de hoek, zoals op de productbeelden. */
-  .demo-sec{position:relative;overflow:hidden;background:radial-gradient(55% 75% at 82% 62%,rgba(255,189,43,.5),transparent 70%),radial-gradient(40% 50% at 0% 0%,rgba(32,182,179,.16),transparent 70%),var(--ink-950)}
+  .demo-sec{position:relative;overflow:hidden;background:radial-gradient(55% 75% at 82% 62%,rgba(255,189,43,.5),transparent 70%),var(--ink-950)}
   @media (max-width:899px){.demo-sec{background:radial-gradient(120% 45% at 70% 100%,rgba(255,189,43,.45),transparent 70%),var(--ink-950)}}
+  /* Het circuitpatroon van de sectie erboven fadet hier nog uit. */
+  .demo-sec{padding-top:calc(var(--space-16) + 220px)}
   .demo{display:grid;gap:var(--space-12)}
   .demo__text{display:grid;gap:var(--space-6);align-content:center}
   .demo__text .h-caps em{color:var(--gold-500)}

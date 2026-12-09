@@ -63,6 +63,8 @@ export const reviews: Review[] = [
     id: 'robbys-coaching',
     quote:
       'Sinds kort hebben we bij Robby’s Coaching in Zwolle de NextRound bokszakken hangen en het is een groot succes! Leden zijn enthousiast en raken nog gemotiveerder doordat ze op de tablet kunnen bijhouden wat de resultaten zijn. Er staan workouts op de tablet, maar je kan ook heel makkelijk eigen trainingen maken. Het contact met Tim en Nilas verloopt probleemloos, makkelijk en snel contact. In te zetten voor zowel beginners als gevorderden!',
+    short:
+      'Sinds kort hebben we bij Robby’s Coaching in Zwolle de NextRound bokszakken hangen en het is een groot succes! Leden zijn enthousiast en raken nog gemotiveerder doordat ze op de tablet kunnen bijhouden wat de resultaten zijn. ... In te zetten voor zowel beginners als gevorderden!',
     name: 'Barbara de Vries',
     club: 'Robby’s Coaching',
     place: 'Zwolle',

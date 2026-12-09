@@ -7,10 +7,6 @@ const cijfers = [
 ];
 ---
 <section class="stats tone-dark" aria-label="NextRound in cijfers">
-  <picture class="stats__bg" aria-hidden="true">
-    <source srcset="/media/photos/sparring.webp" type="image/webp" />
-    <img src="/media/photos/sparring.jpg" alt="" width="1800" height="1200" loading="lazy" />
-  </picture>
   <ul class="container stats__list" data-stats>
     {cijfers.map((c, i) => (
       <li style={`--i:${i}`}>
@@ -23,19 +19,16 @@ const cijfers = [
 </section>
 <style>
   .stats{position:relative;isolation:isolate;overflow:hidden;padding-block:var(--space-20);background:linear-gradient(180deg,var(--ink-950) 0%,#06302f 70%,#0b4a48 100%)}
-  .stats__bg{position:absolute;inset:0;z-index:-1}
-  .stats__bg img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:.42;mix-blend-mode:luminosity}
-  .stats::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--ink-950) 0%,transparent 35%,rgba(6,48,47,.55) 100%)}
   .stats__list{list-style:none;margin-block:0;padding:0;display:grid;gap:var(--space-12)}
-  .stats li{display:grid;gap:var(--space-2);transition:opacity .5s var(--ease-out) calc(var(--i) * 90ms),transform .5s var(--ease-out) calc(var(--i) * 90ms)}
+  .stats li{display:grid;gap:var(--space-3);transition:opacity .5s var(--ease-out) calc(var(--i) * 90ms),transform .5s var(--ease-out) calc(var(--i) * 90ms)}
   .stats__list.is-wait li{opacity:0;transform:translateY(40px)}
-  .stats strong{font:var(--fw-black) clamp(5rem,2rem + 13.5vw,13.5rem)/.82 var(--font-display);letter-spacing:-.045em;color:var(--ink-0);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .stats strong{font:var(--fw-black) clamp(4rem,1.5rem + 10vw,10rem)/.86 var(--font-display);letter-spacing:-.045em;color:var(--ink-0);font-variant-numeric:tabular-nums;white-space:nowrap}
   .stats strong i{font-style:normal;color:var(--teal-400)}
-  .stats__label{font:var(--fw-medium) var(--fs-lg)/1.2 var(--font-sans);color:var(--ink-200)}
+  .stats__label{font:var(--fw-bold) clamp(1.25rem,1rem + .9vw,1.75rem)/1.2 var(--font-display);color:var(--ink-100)}
   @media (min-width:900px){
     .stats{padding-block:var(--space-32)}
-    .stats__list{grid-template-columns:auto auto auto;justify-content:space-between;align-items:end;gap:var(--space-8)}
-    .stats strong{font-size:clamp(5rem,10vw,11rem)}
+    .stats__list{grid-template-columns:auto auto auto;justify-content:space-between;align-items:end;gap:var(--space-16)}
+    .stats strong{font-size:clamp(4rem,7.5vw,8.25rem)}
   }
 </style>
 <script>

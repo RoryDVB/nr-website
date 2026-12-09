@@ -43,22 +43,22 @@ const lijst = reviews.filter((r) => r.status === 'bestaand').sort((a, b) => Numb
   .reviews__head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:var(--space-5);margin-bottom:var(--space-10)}
   .reviews__nav{display:flex;gap:var(--space-3)}
   /* De rij loopt door tot de schermrand; de eerste kaart lijnt uit met de container. */
-  .reviews__track{--gap:var(--space-5);--pad:max(20px,(100vw - var(--container-max)) / 2);position:relative;z-index:1;list-style:none;margin:0;padding:var(--space-2) var(--pad) var(--space-8);
+  .reviews__track{--gap:var(--space-5);--pad:max(20px,(100vw - var(--container-max)) / 2);position:relative;z-index:1;list-style:none;margin:0;padding:var(--space-2) var(--pad) var(--space-16);
     display:grid;grid-auto-flow:column;grid-auto-columns:min(84vw,400px);gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);scrollbar-width:none}
   .reviews__track::-webkit-scrollbar{display:none}
   .reviews__track li{scroll-snap-align:start;display:grid}
-  .review{margin:0;display:flex;flex-direction:column;border-radius:var(--radius-xl);background:var(--ink-0);border:1px solid var(--border-subtle);box-shadow:0 18px 40px rgba(5,6,7,.07);overflow:hidden;transition:transform var(--dur-base) var(--ease-out),box-shadow var(--dur-base)}
-  .review:hover{transform:translateY(-4px);box-shadow:0 26px 54px rgba(5,6,7,.12)}
-  .review__photo{overflow:hidden;aspect-ratio:4/3;background:var(--ink-900)}
+  .review{margin:0;display:flex;flex-direction:column;border-radius:var(--radius-xl);background:var(--ink-0);border:1px solid var(--border-subtle);box-shadow:0 2px 6px rgba(5,6,7,.05),0 22px 48px rgba(5,6,7,.13);overflow:hidden;transition:transform var(--dur-base) var(--ease-out),box-shadow var(--dur-base)}
+  .review:hover{transform:translateY(-4px);box-shadow:0 2px 6px rgba(5,6,7,.06),0 30px 60px rgba(5,6,7,.18)}
+  .review__photo{overflow:hidden;aspect-ratio:16/10;background:var(--ink-900)}
   .review__photo img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;transition:transform var(--dur-slow) var(--ease-out)}
   .review:hover .review__photo img{transform:scale(1.03)}
-  .review__body{flex:1;display:grid;grid-template-rows:auto 1fr auto;gap:var(--space-4);padding:var(--space-6)}
+  .review__body{flex:1;display:grid;grid-template-rows:auto 1fr auto;gap:var(--space-3);padding:var(--space-5) var(--space-6)}
   .review__stars{display:flex;align-items:center;gap:var(--space-3);color:var(--gold-600);font-size:var(--fs-lg);letter-spacing:.08em}
   .review__stars small{font:var(--text-body-sm);letter-spacing:0;color:var(--text-muted)}
   .review blockquote{margin:0}
   .review blockquote p{font:var(--text-body-md);color:var(--text-strong);text-wrap:pretty}
   /* Kaarten zonder foto: de quote mag groter, zodat de rij in balans blijft. */
-  .review:not(:has(.review__photo)) blockquote p{font:var(--fw-bold) var(--fs-xl)/1.4 var(--font-display);letter-spacing:var(--ls-snug)}
+  .review:not(:has(.review__photo)) blockquote p{font:var(--fw-bold) var(--fs-lg)/1.4 var(--font-display);letter-spacing:var(--ls-snug)}
   .review figcaption{display:flex;align-items:center;gap:var(--space-3);padding-top:var(--space-4);border-top:1px solid var(--border-subtle)}
   .review figcaption img{width:48px;height:48px;border-radius:var(--radius-round);object-fit:cover}
   .review figcaption > span{display:grid;font:var(--text-body-sm);color:var(--text-muted)}

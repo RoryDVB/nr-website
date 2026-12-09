@@ -6,15 +6,15 @@
 import svg from '../assets/brand/circuit-pattern.svg?raw';
 interface Props { opacity?: number; clear?: number; bleed?: number }
 // clear = hoe groot het rustige midden is (percentage van het masker), standaard 55
-// bleed = aantal px dat het patroon boven de sectie uitsteekt en daar langzaam infadet
+// bleed = aantal px dat het patroon boven en onder de sectie uitsteekt en daar langzaam in- en uitfadet
 const { opacity = 0.9, clear = 55, bleed = 0 } = Astro.props;
 ---
 <div class="circuit" aria-hidden="true" style={`--circuit-opacity:${opacity};--circuit-clear:${clear}%;--circuit-bleed:${bleed}px`} set:html={svg} data-circuit />
 <style>
   .circuit{
-    position:absolute;inset:calc(var(--circuit-bleed) * -1) 0 0;z-index:-1;pointer-events:none;opacity:var(--circuit-opacity);
-    --m-fade:linear-gradient(to bottom,transparent 0,#000 calc(var(--circuit-bleed) * 1.6));
-    --m-clear:radial-gradient(ellipse at 50% calc(50% + var(--circuit-bleed) / 2),transparent 0%,#000 var(--circuit-clear));
+    position:absolute;inset:calc(var(--circuit-bleed) * -1) 0;z-index:-1;pointer-events:none;opacity:var(--circuit-opacity);
+    --m-fade:linear-gradient(to bottom,transparent 0,#000 calc(var(--circuit-bleed) * 1.6),#000 calc(100% - var(--circuit-bleed) * 1.6),transparent 100%);
+    --m-clear:radial-gradient(ellipse at center,transparent 0%,#000 var(--circuit-clear));
     -webkit-mask-image:var(--m-fade),var(--m-clear);mask-image:var(--m-fade),var(--m-clear);
     -webkit-mask-composite:source-in;mask-composite:intersect;
   }
@@ -23,7 +23,7 @@ const { opacity = 0.9, clear = 55, bleed = 0 } = Astro.props;
   .circuit.is-paused :global(*){animation-play-state:paused !important}
   @media (max-width: 767px){
     /* Op mobiel staat tekst vaak over de volle breedte: masker iets ruimer en patroon iets zachter. */
-    .circuit{opacity:calc(var(--circuit-opacity) * .7);--m-clear:radial-gradient(ellipse 90% 70% at 50% calc(50% + var(--circuit-bleed) / 2),transparent 0%,#000 75%)}
+    .circuit{opacity:calc(var(--circuit-opacity) * .7);--m-clear:radial-gradient(ellipse 90% 70% at center,transparent 0%,#000 75%)}
   }
 </style>
 <script>

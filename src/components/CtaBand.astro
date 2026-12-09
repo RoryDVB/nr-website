@@ -7,7 +7,7 @@ const { title, text, label = 'Ontwerp je box zone', doel, circuit = false, id = 
 const href = doel ? `/concept-studio?doel=${doel}` : '/concept-studio';
 ---
 <section class:list={['cta-band tone-dark', { 'has-circuit': circuit }]} aria-labelledby={`${id}-kop`}>
-  {circuit && <CircuitBackground bleed={420} />}
+  {circuit && <CircuitBackground bleed={360} />}
   <div class="container cta-band__in">
     <h2 class:list={[circuit ? 'h-caps' : 'h-xl']} id={`${id}-kop`}>{title}</h2>
     {text && <p class="lead">{text}</p>}
@@ -20,7 +20,7 @@ const href = doel ? `/concept-studio?doel=${doel}` : '/concept-studio';
   .cta-band__in{display:grid;justify-items:center;text-align:center;gap:var(--space-6)}
   .cta-band .h-xl,.cta-band .h-caps{max-width:14ch}
   /* Het patroon steekt boven de sectie uit, dus niet afsnijden. */
-  .cta-band.has-circuit{overflow:visible}
+  .cta-band.has-circuit{overflow:visible;z-index:1}
   .cta-band .lead{max-width:44ch;color:var(--ink-200)}
   @media (min-width:1024px){.cta-band{padding-block:calc(var(--space-32) + var(--space-16))}}
   @media (max-width:767px){.cta-band :global(.btn){width:100%}}
