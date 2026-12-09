@@ -1,0 +1,119 @@
+---
+// Video-reviews als swipebare rij (04-reviews.md). Gedempt afspelen in beeld, geluid per video.
+import Icon from '../Icon.astro';
+import { videoReviews, type VideoReview } from '../../data/reviews';
+interface Props { videos?: VideoReview[]; caseLink?: boolean }
+const { videos = videoReviews, caseLink = false } = Astro.props;
+---
+{videos.length > 0 && (
+  <div class="vr" data-video-reviews style={`--n:${videos.length}`}>
+    <ul class="vr__row" tabindex="0" aria-label="Video-reviews">
+      {videos.map((v) => (
+        <li class="vr__item">
+          <div class="media-frame vr__frame" data-vr-item>
+            <video playsinline muted loop preload="none" poster={v.poster} width="720" height="1280"
+              data-src540={v.src540} data-src720={v.src720} aria-label={`${v.title}. ${v.who}`}></video>
+            <button class="vr__play" type="button" aria-label={`Speel af: ${v.title}`}><span><Icon name="play" size={26} /></span></button>
+            <button class="vr__sound" type="button" aria-label="Geluid aan" aria-pressed="false">
+              <span class="vr__sound-off"><Icon name="volume-x" size={20} /></span><span class="vr__sound-on"><Icon name="volume-2" size={20} /></span>
+            </button>
+            <div class="vr__progress" aria-hidden="true"><i></i></div>
+          </div>
+          <h3 class="vr__title">{v.title}</h3>
+          <p class="vr__who">{v.who}</p>
+          {caseLink && v.caseUrl && <a class="text-link" href={v.caseUrl}>Lees het verhaal</a>}
+        </li>
+      ))}
+    </ul>
+    <div class="vr__nav">
+      <button class="icon-btn" type="button" aria-label="Vorige" data-prev><Icon name="arrow-left" /></button>
+      <div class="vr__dots" aria-hidden="true">{videos.map((_, i) => <i class:list={{ 'is-active': i === 0 }} />)}</div>
+      <button class="icon-btn" type="button" aria-label="Volgende" data-next><Icon name="arrow-right" /></button>
+    </div>
+  </div>
+)}
+<style>
+  .vr__row{list-style:none;margin:0;padding:0;display:flex;gap:var(--space-4);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px}
+  .vr__row::-webkit-scrollbar{display:none}
+  .vr__item{flex:0 0 85%;scroll-snap-align:start;display:grid;align-content:start;justify-items:start;gap:var(--space-1)}
+  .vr__frame{position:relative;width:100%;margin-bottom:var(--space-4)}
+  .vr__frame video{aspect-ratio:9/16;object-fit:cover;cursor:pointer}
+  .vr__title{font:var(--text-h4);color:var(--ink-0)}
+  .vr__who{font:var(--text-body-sm);color:var(--ink-400)}
+  .vr__item a{padding-block:var(--space-3)}
+  .vr__sound{position:absolute;right:14px;bottom:18px;width:48px;height:48px;border-radius:var(--radius-round);border:1px solid var(--ink-600);background:rgba(5,6,7,.72);color:var(--ink-0);display:grid;place-items:center;cursor:pointer;transition:transform var(--dur-fast) var(--ease-standard),background var(--dur-fast)}
+  .vr__sound:hover{transform:scale(1.06);background:var(--ink-950)}
+  .vr__sound:active{transform:scale(.96)}
+  .vr__sound:focus-visible{border-radius:var(--radius-round)}
+  .vr__sound-on,.vr__sound[aria-pressed="true"] .vr__sound-off{display:none}
+  .vr__sound[aria-pressed="true"] .vr__sound-on{display:block}
+  .vr__sound[aria-pressed="true"]{background:var(--teal-500);color:var(--ink-950);border-color:var(--teal-500)}
+  .vr__progress{position:absolute;left:14px;right:14px;bottom:8px;height:3px;border-radius:2px;background:rgba(255,255,255,.22);overflow:hidden;pointer-events:none}
+  .vr__progress i{display:block;height:100%;background:var(--teal-400);transform-origin:0 50%;transform:scaleX(0)}
+  /* Speelknop: alleen zichtbaar als er niets automatisch speelt (reduced motion) of na pauze. */
+  .vr__play{position:absolute;inset:0;display:none;place-items:center;background:none;border:0;cursor:pointer;border-radius:var(--radius-media)}
+  .vr__play span{display:grid;place-items:center;width:68px;height:68px;border-radius:var(--radius-round);background:var(--gold-500);color:var(--ink-950);padding-left:4px;transition:transform var(--dur-base) var(--ease-out)}
+  .vr__play:hover span{transform:scale(1.06)}
+  .vr__play:focus-visible{border-radius:var(--radius-media)}
+  .vr__frame.is-paused .vr__play{display:grid}
+  .vr__nav{display:flex;align-items:center;justify-content:center;gap:var(--space-5);margin-top:var(--space-6)}
+  .vr__dots{display:flex;gap:var(--space-2)}
+  .vr__dots i{width:8px;height:8px;border-radius:var(--radius-round);background:var(--ink-600);transition:background var(--dur-base)}
+  .vr__dots i.is-active{background:var(--teal-400)}
+  @media (min-width:768px){
+    .vr__row{overflow:visible;justify-content:center;gap:var(--space-8);margin-inline:0;padding-inline:0}
+    .vr__item{flex:0 1 340px}
+    /* Licht verschoven in hoogte voor dynamiek. */
+    .vr__item:nth-child(even){margin-top:var(--space-16)}
+    .vr__nav{display:none}
+  }
+</style>
+<script>
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('[data-video-reviews]').forEach((root) => {
+    const row = root.querySelector<HTMLElement>('.vr__row')!;
+    const items = [...root.querySelectorAll<HTMLElement>('[data-vr-item]')];
+    const dots = [...root.querySelectorAll<HTMLElement>('.vr__dots i')];
+    const vid = (el: HTMLElement) => el.querySelector('video')!;
+    const load = (v: HTMLVideoElement) => {
+      if (!v.src) v.src = matchMedia('(max-width: 767px)').matches ? v.dataset.src540! : v.dataset.src720!;
+    };
+    const setSound = (el: HTMLElement, on: boolean) => {
+      const v = vid(el), btn = el.querySelector<HTMLElement>('.vr__sound')!;
+      v.muted = !on; v.loop = !on;
+      btn.setAttribute('aria-pressed', String(on));
+      btn.setAttribute('aria-label', on ? 'Geluid uit' : 'Geluid aan');
+    };
+    const play = (el: HTMLElement) => { load(vid(el)); vid(el).play().catch(() => {}); };
+
+    items.forEach((el, idx) => {
+      const v = vid(el);
+      if (reduced) el.classList.add('is-paused');
+      v.addEventListener('play', () => el.classList.remove('is-paused'));
+      v.addEventListener('pause', () => el.classList.add('is-paused'));
+      v.addEventListener('ended', () => setSound(el, false));
+      v.addEventListener('timeupdate', () => {
+        el.querySelector<HTMLElement>('.vr__progress i')!.style.transform = `scaleX(${v.duration ? v.currentTime / v.duration : 0})`;
+      });
+      v.addEventListener('click', () => (v.paused ? play(el) : v.pause()));
+      el.querySelector('.vr__play')!.addEventListener('click', () => play(el));
+      el.querySelector('.vr__sound')!.addEventListener('click', () => {
+        const on = v.muted;
+        // Er speelt nooit meer dan één video met geluid: de andere gaan op stil en pauze.
+        items.forEach((o) => { if (o !== el) { setSound(o, false); vid(o).pause(); } });
+        setSound(el, on);
+        if (on) { load(v); v.currentTime = 0; v.play().catch(() => {}); }
+      });
+      new IntersectionObserver(([e]) => {
+        if (e.intersectionRatio >= 0.6) {
+          dots.forEach((d, k) => d.classList.toggle('is-active', k === idx));
+          // Staat er elders geluid aan (desktop: beide video's in beeld), dan start deze niet vanzelf mee.
+          if (!reduced && !items.some((o) => o !== el && !vid(o).muted)) play(el);
+        } else { v.pause(); setSound(el, false); }
+      }, { threshold: [0, 0.6] }).observe(el);
+    });
+    const step = (dir: number) => row.scrollBy({ left: dir * (items[0].offsetWidth + 16), behavior: reduced ? 'auto' : 'smooth' });
+    root.querySelector('[data-prev]')!.addEventListener('click', () => step(-1));
+    root.querySelector('[data-next]')!.addEventListener('click', () => step(1));
+  });
+</script>

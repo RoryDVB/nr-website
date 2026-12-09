@@ -1,0 +1,34 @@
+---
+// Demo-aanvraag. Verzending is een stub (zie src/lib/submit.ts).
+import Button from './Button.astro';
+interface Props { id?: string }
+const { id = 'demo-form' } = Astro.props;
+---
+<form class="demo-form" id={id} data-demo-form>
+  <div class="field"><label for={`${id}-naam`}>Naam</label><input id={`${id}-naam`} name="naam" autocomplete="name" required /></div>
+  <div class="field"><label for={`${id}-gym`}>Naam van je gym</label><input id={`${id}-gym`} name="gym" autocomplete="organization" required /></div>
+  <div class="field"><label for={`${id}-email`}>E-mail</label><input id={`${id}-email`} name="email" type="email" autocomplete="email" required /></div>
+  <div class="hp" aria-hidden="true"><label>Laat dit veld leeg<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+  <Button type="submit" block>Plan een demo</Button>
+  <p class="demo-form__status" role="status" aria-live="polite" data-status></p>
+</form>
+<style>
+  .demo-form{display:grid;gap:var(--space-5)}
+  .demo-form__status{font:var(--text-body-sm);min-height:1.5em}
+</style>
+<script>
+  import { submitDemo, utm, track } from '../lib/submit';
+  document.querySelectorAll<HTMLFormElement>('[data-demo-form]').forEach((form) => {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
+      if (data.website) return; // honeypot
+      const status = form.querySelector<HTMLElement>('[data-status]')!;
+      const res = await submitDemo({ type: 'demo', naam: data.naam, gym: data.gym, email: data.email, utm: utm(), pagina: location.pathname });
+      track('demo_submit');
+      status.textContent = res.ok
+        ? 'Bedankt. We nemen contact met je op om de demo te plannen.'
+        : 'Testversie: dit formulier is nog niet gekoppeld en verstuurt niets.';
+    });
+  });
+</script>

@@ -1,0 +1,57 @@
+---
+// Grote getallen direct na de hero. Tellen snel op zodra ze in beeld komen.
+const cijfers = [
+  { n: 450, plus: true, label: 'clubs', sr: 'Meer dan 450 clubs' },
+  { n: 12, plus: false, label: 'landen', sr: '12 landen' },
+  { n: 5000, plus: true, label: 'gebruikers', sr: 'Meer dan 5000 gebruikers' },
+];
+---
+<section class="stats tone-dark" aria-label="NextRound in cijfers">
+  <ul class="container stats__list" data-stats>
+    {cijfers.map((c, i) => (
+      <li style={`--i:${i}`}>
+        <span class="sr-only">{c.sr}</span>
+        <strong aria-hidden="true"><span data-count={c.n}>{c.n}</span>{c.plus && <i>+</i>}</strong>
+        <span class="stats__label" aria-hidden="true">{c.label}</span>
+      </li>
+    ))}
+  </ul>
+</section>
+<style>
+  .stats{position:relative;isolation:isolate;overflow:hidden;padding-block:var(--space-20);background:linear-gradient(180deg,var(--ink-950) 0%,#06302f 70%,#0b4a48 100%)}
+  .stats__list{list-style:none;margin-block:0;padding:0;display:grid;gap:var(--space-12)}
+  .stats li{display:grid;gap:var(--space-3);transition:opacity .5s var(--ease-out) calc(var(--i) * 90ms),transform .5s var(--ease-out) calc(var(--i) * 90ms)}
+  .stats__list.is-wait li{opacity:0;transform:translateY(40px)}
+  .stats strong{font:var(--fw-black) clamp(4rem,1.5rem + 10vw,10rem)/.86 var(--font-display);letter-spacing:-.045em;color:var(--ink-0);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .stats strong i{font-style:normal;color:var(--teal-400)}
+  .stats__label{font:var(--fw-bold) clamp(1.25rem,1rem + .9vw,1.75rem)/1.2 var(--font-display);color:var(--ink-100)}
+  @media (min-width:900px){
+    .stats{padding-block:var(--space-32)}
+    .stats__list{grid-template-columns:auto auto auto;justify-content:space-between;align-items:end;gap:var(--space-16)}
+    .stats strong{font-size:clamp(4rem,7.5vw,8.25rem)}
+  }
+</style>
+<script>
+  const list = document.querySelector<HTMLElement>('[data-stats]');
+  if (list && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const nums = [...list.querySelectorAll<HTMLElement>('[data-count]')];
+    list.classList.add('is-wait');
+    nums.forEach((el) => (el.textContent = '0'));
+    new IntersectionObserver(([e], io) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      list.classList.remove('is-wait');
+      const t0 = performance.now();
+      const tick = (t: number) => {
+        let busy = false;
+        nums.forEach((el, i) => {
+          const p = Math.min(1, Math.max(0, (t - t0 - i * 90) / 700));
+          el.textContent = String(Math.round(Number(el.dataset.count) * (1 - (1 - p) ** 4)));
+          if (p < 1) busy = true;
+        });
+        if (busy) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }, { threshold: 0.35 }).observe(list);
+  }
+</script>

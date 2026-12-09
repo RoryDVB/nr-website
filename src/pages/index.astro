@@ -1,18 +1,23 @@
 ---
-// Tijdelijke startpagina. Claude Code vervangt dit door de homepage uit docs/briefing/01-homepage.md.
 import Base from '../layouts/Base.astro';
-import Logo from '../components/Logo.astro';
-import CircuitBackground from '../components/CircuitBackground.astro';
+import Hero from '../components/hero/Hero.astro';
+import ProofBar from '../components/sections/ProofBar.astro';
+import Experience from '../components/sections/Experience.astro';
+import VideoReviewsSection from '../components/sections/VideoReviewsSection.astro';
+import ReviewSlider from '../components/reviews/ReviewSlider.astro';
+import Setups from '../components/sections/Setups.astro';
+import CtaBand from '../components/CtaBand.astro';
+import DemoSection from '../components/sections/DemoSection.astro';
 ---
-<Base title="NextRound" dark>
-  <main class="has-circuit" style="min-height:100vh;display:grid;place-content:center;gap:24px;padding:0 20px">
-    <CircuitBackground />
-    <Logo variant="lijn" height={40} />
-    <p style="font:var(--text-body-lg)">Setup staat klaar. Zie CLAUDE.md en docs/briefing.</p>
-    <div style="display:flex;gap:12px;flex-wrap:wrap">
-      <a class="btn btn--primary" href="#">Ontwerp jouw Boxing Zone</a>
-      <a class="btn btn--outline" href="#">Plan een demo</a>
-    </div>
-  </main>
+<Base
+  title="NextRound: interactieve Boxing Zones voor fitnessclubs"
+  description="Maak van jouw ruimte een interactieve boxing experience. Slimme bokszakken, live scores en teamchallenges. Meer dan 450 clubs in 12 landen en meer dan 5000 gebruikers.">
+  <Hero />
+  <ProofBar />
+  <Experience />
+  <VideoReviewsSection />
+  <ReviewSlider />
+  <Setups />
+  <CtaBand circuit title="Ontwerp jouw Boxing Zone" text="Kies je doelen, zie wat past en stel je eigen concept samen. Zonder account, in een paar minuten." label="Start de Concept Studio" />
+  <DemoSection />
 </Base>
-<style is:global>body.is-dark{background:var(--ink-950)}</style>

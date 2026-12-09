@@ -1,0 +1,7 @@
+---
+interface Props { tone?: 'light' | 'muted' | 'dark'; id?: string; class?: string; labelledby?: string }
+const { tone = 'light', id, class: cls, labelledby } = Astro.props;
+---
+<section id={id} class:list={['section', `tone-${tone}`, cls]} aria-labelledby={labelledby}>
+  <div class="container"><slot /></div>
+</section>

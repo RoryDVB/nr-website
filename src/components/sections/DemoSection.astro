@@ -1,0 +1,33 @@
+---
+import DemoForm from '../DemoForm.astro';
+---
+<section class="section tone-dark demo-sec" id="demo" aria-labelledby="demo-kop">
+  <div class="container demo">
+    <div class="demo__text">
+      <h2 class="h-caps" id="demo-kop">Liever direct <em>praten?</em></h2>
+      <p class="lead">Plan een online demo of een gesprek. Je krijgt daarna een persoonlijk voorstel.</p>
+      <DemoForm />
+    </div>
+    <picture class="demo__photo">
+      <source srcset="/media/photos/sporter-bij-bokszak.webp" type="image/webp" />
+      <img src="/media/photos/sporter-bij-bokszak.jpg" alt="Sporter leunt na een ronde tegen de NextRound-bokszak" width="1200" height="1800" loading="lazy" />
+    </picture>
+  </div>
+</section>
+<style>
+  /* Gouden gloed vanuit de hoek, zoals op de productbeelden. */
+  .demo-sec{position:relative;overflow:hidden;background:radial-gradient(55% 75% at 82% 62%,rgba(255,189,43,.5),transparent 70%),var(--ink-950)}
+  @media (max-width:899px){.demo-sec{background:radial-gradient(120% 45% at 70% 100%,rgba(255,189,43,.45),transparent 70%),var(--ink-950)}}
+  /* Het circuitpatroon van de sectie erboven fadet hier nog uit. */
+  .demo-sec{padding-top:calc(var(--space-16) + 220px)}
+  .demo{display:grid;gap:var(--space-12)}
+  .demo__text{display:grid;gap:var(--space-6);align-content:center}
+  .demo__text .h-caps em{color:var(--gold-500)}
+  .demo__photo img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 20%;border-radius:var(--radius-xl)}
+  @media (min-width:900px){
+    .demo{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:var(--space-20);align-items:center}
+    .demo__text :global(.demo-form){max-width:460px}
+    .demo__photo{transform:rotate(2deg)}
+    .demo__photo img{aspect-ratio:4/5}
+  }
+</style>

@@ -1,0 +1,95 @@
+---
+// Reviewkaarten: drie naast elkaar op desktop, horizontaal te scrollen met pijlen, schuift zelf door.
+// Alleen echte reviews (status 'bestaand'). De voorbeeldreview staat alleen in het ReviewBlock van de case.
+import Icon from '../Icon.astro';
+import { reviews } from '../../data/reviews';
+// Kaarten met foto eerst, zodat de eerste drie op desktop een foto hebben.
+const lijst = reviews.filter((r) => r.status === 'bestaand').sort((a, b) => Number(!!b.photo) - Number(!!a.photo));
+---
+<section class="section has-bgword reviews" aria-labelledby="reviews-kop">
+  <span class="bgword" aria-hidden="true">Reviews</span>
+  <div class="container">
+    <div class="reviews__head">
+      <h2 class="h-lg" id="reviews-kop">Wat clubs ervan zeggen</h2>
+      <div class="reviews__nav">
+        <button class="icon-btn" type="button" aria-label="Vorige reviews" data-prev><Icon name="arrow-left" /></button>
+        <button class="icon-btn" type="button" aria-label="Volgende reviews" data-next><Icon name="arrow-right" /></button>
+      </div>
+    </div>
+  </div>
+  <ul class="reviews__track" tabindex="0" aria-label="Reviews van clubs, horizontaal te scrollen" data-reviews>
+    {lijst.map((r) => (
+      <li>
+        <figure class="review">
+          {r.photo && (
+            <picture class="review__photo"><source srcset={`${r.photo}.webp`} type="image/webp" /><img src={`${r.photo}.jpg`} alt={r.photoAlt} style={r.photoPos && `object-position:${r.photoPos}`} width="800" height="600" loading="lazy" /></picture>
+          )}
+          <div class="review__body">
+            <p class="review__stars"><span class="sr-only">5 van 5 sterren</span><span aria-hidden="true">★★★★★</span>{r.source && <small>{r.source}-review</small>}</p>
+            <blockquote><p>{r.short ?? r.quote}</p></blockquote>
+            <figcaption>
+              {r.avatar && <picture><source srcset={`${r.avatar}.webp`} type="image/webp" /><img src={`${r.avatar}.jpg`} alt="" width="48" height="48" loading="lazy" /></picture>}
+              <span><strong>{r.name}</strong><span>{[r.role, r.club, r.place].filter(Boolean).join(', ')}</span></span>
+            </figcaption>
+          </div>
+        </figure>
+      </li>
+    ))}
+  </ul>
+</section>
+<style>
+  .reviews{background:linear-gradient(180deg,var(--teal-50) 0%,var(--ink-0) 55%,var(--gold-50) 100%)}
+  .reviews .bgword{color:var(--teal-500);opacity:.1}
+  .reviews__head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:var(--space-5);margin-bottom:var(--space-10)}
+  .reviews__nav{display:flex;gap:var(--space-3)}
+  /* De rij loopt door tot de schermrand; de eerste kaart lijnt uit met de container. */
+  .reviews__track{--gap:var(--space-5);--pad:max(20px,(100vw - var(--container-max)) / 2);position:relative;z-index:1;list-style:none;margin:0;padding:var(--space-2) var(--pad) var(--space-16);
+    display:grid;grid-auto-flow:column;grid-auto-columns:min(84vw,400px);gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);scrollbar-width:none}
+  .reviews__track::-webkit-scrollbar{display:none}
+  .reviews__track li{scroll-snap-align:start;display:grid}
+  .review{margin:0;display:flex;flex-direction:column;border-radius:var(--radius-xl);background:var(--ink-0);border:1px solid var(--border-subtle);box-shadow:0 2px 6px rgba(5,6,7,.05),0 22px 48px rgba(5,6,7,.13);overflow:hidden;transition:transform var(--dur-base) var(--ease-out),box-shadow var(--dur-base)}
+  .review:hover{transform:translateY(-4px);box-shadow:0 2px 6px rgba(5,6,7,.06),0 30px 60px rgba(5,6,7,.18)}
+  .review__photo{overflow:hidden;aspect-ratio:16/10;background:var(--ink-900)}
+  .review__photo img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;transition:transform var(--dur-slow) var(--ease-out)}
+  .review:hover .review__photo img{transform:scale(1.03)}
+  .review__body{flex:1;display:grid;grid-template-rows:auto 1fr auto;gap:var(--space-3);padding:var(--space-5) var(--space-6)}
+  .review__stars{display:flex;align-items:center;gap:var(--space-3);color:var(--gold-600);font-size:var(--fs-lg);letter-spacing:.08em}
+  .review__stars small{font:var(--text-body-sm);letter-spacing:0;color:var(--text-muted)}
+  .review blockquote{margin:0}
+  .review blockquote p{font:var(--text-body-md);color:var(--text-strong);text-wrap:pretty}
+  /* Kaarten zonder foto: de quote mag groter, zodat de rij in balans blijft. */
+  .review:not(:has(.review__photo)) blockquote p{font:var(--fw-bold) var(--fs-lg)/1.4 var(--font-display);letter-spacing:var(--ls-snug)}
+  .review figcaption{display:flex;align-items:center;gap:var(--space-3);padding-top:var(--space-4);border-top:1px solid var(--border-subtle)}
+  .review figcaption img{width:48px;height:48px;border-radius:var(--radius-round);object-fit:cover}
+  .review figcaption > span{display:grid;font:var(--text-body-sm);color:var(--text-muted)}
+  .review figcaption strong{font:var(--fw-bold) var(--fs-base)/1.3 var(--font-sans);color:var(--text-strong)}
+  @media (min-width:1024px){
+    .reviews__track{--gap:var(--space-8);grid-auto-columns:calc((min(100vw - 40px,var(--container-max)) - 2 * var(--gap)) / 3)}
+  }
+  @media (prefers-reduced-motion:reduce){.review,.review__photo img{transition:none}}
+</style>
+<script>
+  const track = document.querySelector<HTMLElement>('[data-reviews]');
+  if (track) {
+    const root = track.closest('section')!;
+    const step = (dir: number) => {
+      const card = track.querySelector('li')!;
+      const w = card.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap);
+      const end = track.scrollLeft + track.clientWidth >= track.scrollWidth - 8;
+      // Aan het eind terug naar het begin, zodat doorschuiven altijd iets doet.
+      track.scrollTo({ left: dir > 0 && end ? 0 : track.scrollLeft + dir * w, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    };
+    // Schuift zelf door tot de bezoeker het overneemt; pauzeert bij hover, focus en buiten beeld.
+    let auto = !matchMedia('(prefers-reduced-motion: reduce)').matches, hold = false, visible = false;
+    const stop = () => (auto = false);
+    root.querySelector('[data-prev]')!.addEventListener('click', () => { stop(); step(-1); });
+    root.querySelector('[data-next]')!.addEventListener('click', () => { stop(); step(1); });
+    ['pointerdown', 'wheel', 'keydown', 'touchstart'].forEach((ev) => track.addEventListener(ev, stop, { passive: true }));
+    root.addEventListener('pointerenter', () => (hold = true));
+    root.addEventListener('pointerleave', () => (hold = false));
+    root.addEventListener('focusin', () => (hold = true));
+    root.addEventListener('focusout', () => (hold = false));
+    new IntersectionObserver(([e]) => (visible = e.isIntersecting), { threshold: 0.4 }).observe(track);
+    const timer = setInterval(() => { if (!auto) return clearInterval(timer); if (visible && !hold && !document.hidden) step(1); }, 4500);
+  }
+</script>

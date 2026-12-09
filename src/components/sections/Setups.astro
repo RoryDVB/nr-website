@@ -1,0 +1,44 @@
+---
+// Drie opstellingen, getekend met dezelfde SVG als de Concept Builder. Elke kaart opent die opstelling in de studio.
+import Section from '../Section.astro';
+import { zoneSvg } from '../../lib/zone-svg';
+import { START, encode, type Concept } from '../../lib/concept';
+const kaarten: { titel: string; tekst: string; cfg: Partial<Concept> }[] = [
+  { titel: '4 systemen langs één wand', tekst: 'Compact, voor personal training en kleine groepen.', cfg: { n: 4, w: 1, l: 'teal', mo: 'pt' } },
+  { titel: '9 systemen op twee wanden', tekst: "Voor volle groepslessen, zoals bij Robby's Coaching.", cfg: { n: 9, w: 2, l: 'teal', mo: 'groep' } },
+  { titel: 'Eigen logo en lichtkleur', tekst: 'De zone in de stijl van jouw club.', cfg: { n: 6, w: 1, l: 'goud', mo: 'challenge' } },
+];
+---
+<Section tone="dark" id="opstellingen" class="setups-sec" labelledby="stijl-kop">
+  <div class="section-head">
+    <h2 class="h-lg" id="stijl-kop">Opstellingen die passen bij jouw ruimte</h2>
+    <p class="lead">Jouw gym, jouw stijl. Kies een opstelling als startpunt en pas hem aan in de Concept Studio.</p>
+  </div>
+  <ul class="setups">
+    {kaarten.map((k) => {
+      const c = { ...START, ...k.cfg };
+      return (
+        <li>
+          <a class="setup" href={`/concept-studio?c=${encode(c)}`} data-track="opstelling">
+            <span class="setup__visual"><Fragment set:html={zoneSvg(c)} /></span>
+            <strong>{k.titel}</strong>
+            <span>{k.tekst}</span>
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+</Section>
+<style>
+  /* Donkergroen in plaats van zwart: het circuitpatroon van de sectie eronder fadet hier al in. */
+  :global(.setups-sec){background:linear-gradient(180deg,#0e3534 0%,var(--site-slate) 45%,var(--ink-950) 100%);padding-bottom:calc(var(--space-32) + 200px)}
+  .setups{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-5)}
+  .setup{display:grid;gap:var(--space-2);color:var(--ink-300);transition:transform var(--dur-base) var(--ease-out)}
+  .setup:hover{transform:translateY(-3px);color:var(--ink-300)}
+  .setup:focus-visible{border-radius:var(--radius-xl)}
+  .setup__visual{display:grid;place-items:center;aspect-ratio:4/3;padding:var(--space-4);margin-bottom:var(--space-4);border-radius:var(--radius-xl);background:var(--ink-950);border:1px solid var(--ink-700);overflow:hidden}
+  .setup__visual :global(svg){transition:transform var(--dur-slow) var(--ease-out)}
+  .setup:hover .setup__visual :global(svg){transform:scale(1.03)}
+  .setup strong{font:var(--fw-extrabold) var(--fs-xl)/1.2 var(--font-display);color:var(--ink-0);letter-spacing:var(--ls-snug)}
+  @media (min-width:900px){.setups{grid-template-columns:repeat(3,1fr);gap:var(--space-8)}}
+</style>

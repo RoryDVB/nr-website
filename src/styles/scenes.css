@@ -1,0 +1,74 @@
+/* Hero-scène (src/lib/scene.ts) en isometrische Boxing Zone (src/lib/zone-svg.ts).
+   Alleen kleuren uit het design system. --neon is de lichtkleur van de ruimte. */
+.scene{display:block;width:100%;height:100%;--neon:var(--teal-400);font-family:var(--font-sans);font-weight:var(--fw-bold)}
+.scene .room--grey .r-ceil{fill:var(--ink-700)}
+.scene .room--grey .r-floor{fill:var(--ink-600)}
+.scene .room--grey .r-wall{fill:var(--ink-500)}
+.scene .room--grey .r-back{fill:var(--ink-400)}
+.scene .room--grey .r-window{fill:var(--ink-200);opacity:.55}
+.scene .room--grey .r-seam{stroke:var(--ink-700);stroke-width:1.5;opacity:.6}
+.scene .room--dark .r-ceil{fill:var(--ink-950)}
+.scene .room--dark .r-floor{fill:var(--ink-900)}
+.scene .room--dark .r-wall{fill:var(--ink-950)}
+.scene .room--dark .r-back{fill:var(--ink-900)}
+.scene .room--dark .r-window{display:none}
+.scene .room--dark .r-seam{stroke:var(--ink-800);stroke-width:1.5}
+.scene .light{fill:var(--ink-0)}
+.scene .lights{filter:drop-shadow(0 0 14px rgba(255,255,255,.55))}
+.scene .neon{stroke:var(--neon);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.scene .neon--thin{stroke-width:2;opacity:.8}
+.scene .neons,.scene .leds{filter:drop-shadow(0 0 7px var(--neon))}
+.scene .led{stroke:var(--neon);stroke-width:4;stroke-linecap:round}
+.scene .led--mirror{opacity:.16}
+.scene .rail{stroke:var(--ink-600);stroke-width:4;stroke-linecap:round}
+.scene .tablet__body{fill:var(--ink-950);stroke:var(--ink-600);stroke-width:1;stroke-linejoin:round}
+.scene .tablet__screen{fill:var(--neon);filter:drop-shadow(0 0 6px var(--neon))}
+.scene .tv-glow{fill:var(--neon);opacity:.14;filter:blur(26px)}
+.scene .tv-frame{fill:var(--ink-900);stroke:var(--ink-700);stroke-width:2}
+.scene .tv-tile{fill:var(--ink-800)}
+.scene .tv-tile--total{fill:var(--teal-500)}
+.scene .tv-label{fill:var(--ink-300)}
+.scene .tv-num,.scene .tv-timer{fill:var(--ink-0);font-variant-numeric:tabular-nums}
+.scene .tv-on-teal{fill:var(--ink-950)}
+.scene .tv-off{fill:var(--ink-950);opacity:0}
+.scene .brand{color:var(--ink-0);filter:drop-shadow(0 0 10px rgba(255,255,255,.35))}
+
+/* Stemmingen voor de dagplanner: zelfde scène, andere lichtkleur en modus. */
+.scene-mood{transition:opacity var(--dur-slow) var(--ease-out)}
+.scene-mood .tv-off,.scene-mood .tablet__screen,.scene-mood .leds,.scene-mood .tv-glow{transition:opacity var(--dur-slow) var(--ease-out)}
+[data-mood="ochtend"] .scene{--neon:var(--ink-0)}
+[data-mood="ochtend"] .tv-off{opacity:1}
+[data-mood="ochtend"] .tv-glow,[data-mood="ochtend"] .tablet:not(:last-child) .tablet__screen{opacity:0}
+[data-mood="middag"] .scene{--neon:var(--gold-500)}
+[data-mood="vrij"] .scene{--neon:var(--teal-600)}
+[data-mood="vrij"] .tv-off{opacity:1}
+[data-mood="vrij"] .tv-glow{opacity:0}
+[data-mood="vrij"] .leds{opacity:.45}
+
+/* ---------- Isometrische Boxing Zone ---------- */
+.zone{display:block;width:100%;height:auto;--zl:var(--teal-400)}
+.zone--goud{--zl:var(--gold-500)}
+.zone--wit{--zl:var(--ink-0)}
+.zone .z-floor{fill:var(--ink-900);stroke:var(--ink-700);stroke-width:1}
+.zone .z-wall{fill:var(--ink-800);stroke:var(--ink-700);stroke-width:1}
+.zone .z-wall--b{fill:var(--ink-900)}
+.zone .z-wall--open{fill:var(--ink-700);fill-opacity:.12;stroke-dasharray:4 5}
+.zone .z-glow{filter:drop-shadow(0 0 6px var(--zl))}
+.zone .z-neon{stroke:var(--zl);stroke-width:2.5;stroke-linecap:round;transition:stroke var(--dur-slow)}
+.zone .z-neon--floor{opacity:.45}
+.zone .z-rail{stroke:var(--ink-500);stroke-width:2.5;stroke-linecap:round}
+.zone .z-chain{stroke:var(--ink-400);stroke-width:1}
+.zone .z-bag{fill:var(--ink-950);stroke:var(--ink-500);stroke-width:1.5}
+.zone .z-bagmark{fill:var(--ink-0)}
+.zone .z-tablet{fill:var(--ink-950);stroke:var(--ink-500);stroke-width:1;stroke-linejoin:round}
+.zone .is-lit .z-tablet{fill:var(--zl)}
+.zone .is-active .z-bag{stroke:var(--zl);stroke-width:2.5;filter:drop-shadow(0 0 8px var(--zl))}
+.zone .z-tv{fill:var(--ink-950);stroke:var(--zl);stroke-width:.04}
+.zone .z-tv.is-off{stroke:var(--ink-600)}
+.zone .z-tv-bar{fill:var(--zl)}
+/* Challenge: de bovenste twee in de ranglijst wisselen van plek. Eenheden zijn meters in het vlak van de TV. */
+.zone .z-swap-a{animation:z-swap-a 3.2s var(--ease-in-out) infinite}
+.zone .z-swap-b{animation:z-swap-b 3.2s var(--ease-in-out) infinite}
+@keyframes z-swap-a{0%,40%{transform:none}50%,90%{transform:translateY(-.185px)}100%{transform:none}}
+@keyframes z-swap-b{0%,40%{transform:none}50%,90%{transform:translateY(.185px)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.zone .z-swap-a,.zone .z-swap-b{animation:none}}

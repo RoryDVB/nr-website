@@ -1,0 +1,197 @@
+---
+// Scroll-hero: een lege hal wordt een complete Boxing Zone (docs/briefing/01-homepage.md).
+// Het eindbeeld staat in de HTML. Zonder JavaScript of met reduced motion blijft het daarbij, zonder pin.
+import Button from '../Button.astro';
+import Icon from '../Icon.astro';
+import { heroScene, DESKTOP, MOBILE } from '../../lib/scene';
+const regels = [
+  'Begin met de ruimte die je al hebt.',
+  'Slimme bokszakken die elke stoot meten.',
+  'Persoonlijke feedback voor ieder lid.',
+  'Challenges die de hele groep laten meedoen.',
+];
+const checks = ['Bokszakken', 'Tablets', 'TV met live scores', 'Verlichting', 'Eigen branding'];
+---
+<section class="hero tone-dark" data-hero aria-labelledby="hero-kop">
+  <div class="hero__pin">
+    <div class="hero__scene"><Fragment set:html={heroScene(DESKTOP)} /><Fragment set:html={heroScene(MOBILE)} /></div>
+    <div class="hero__content">
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <div class="hero__intro" data-intro>
+            <h1 class="hero__h1" id="hero-kop">Maak van jouw ruimte een interactieve boxing experience.</h1>
+            <p class="hero__lead">Vernieuw je trainingsaanbod, daag je leden uit en ontdek nieuwe mogelijkheden voor jouw fitnessclub.</p>
+            <div class="hero__actions">
+              <Button href="/concept-studio" data-track="hero_concept_studio">Ontwerp je box zone</Button>
+              <Button href="#opstellingen" variant="outline">Ontdek de mogelijkheden</Button>
+            </div>
+          </div>
+          {regels.map((r) => <p class="hero__line" data-line>{r}</p>)}
+          <div class="hero__end" data-end>
+            <p class="hero__line-text">Zo kan jouw gym eruitzien.</p>
+            <div class="hero__actions">
+              <Button href="/concept-studio" data-track="hero_end_concept_studio">Ontwerp je box zone</Button>
+              <Button href="#opstellingen" variant="outline">Ontdek de mogelijkheden</Button>
+            </div>
+          </div>
+        </div>
+        <div class="hero__check">
+          <p class="hero__check-title">Jouw Boxing Zone</p>
+          <ol>
+            {checks.map((c, i) => (
+              <li><button type="button" class="is-on" data-check={i}><span class="hero__tick"><Icon name="check" size={14} /></span><span class="hero__check-label">{c}</span></button></li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Voorkomt dat het eindbeeld even zichtbaar is voordat de animatie start. -->
+<script is:inline>
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelector('[data-hero]').classList.add('is-pre');
+</script>
+<style>
+  .hero{position:relative}
+  .hero__pin{position:relative;height:100svh;min-height:600px;overflow:hidden;background:var(--ink-950)}
+  /* Met animatie: lange sectie, inhoud blijft plakken (sticky in plaats van een JS-pin). */
+  .hero.is-animated{height:250svh}
+  .hero.is-animated .hero__pin{position:sticky;top:0}
+  .hero__scene{position:absolute;inset:0 0 auto;height:55svh}
+  .hero__scene :global(.scene--desktop){display:none}
+  .hero__content{position:absolute;inset:auto 0 0;padding:var(--space-20) 0 calc(var(--space-5) + env(safe-area-inset-bottom));background:linear-gradient(to bottom,transparent 0,rgba(5,6,7,.92) 88px,var(--ink-950) 150px)}
+  .hero__grid{display:grid;gap:var(--space-2)}
+  .hero__text{display:grid;align-items:start}
+  .hero__text > *{grid-area:1/1}
+  .hero__h1{font:var(--fw-black) clamp(2.25rem,9vw,3rem)/var(--lh-tight) var(--font-display);letter-spacing:var(--ls-tight);color:var(--ink-0);text-wrap:balance}
+  .hero__lead{font:var(--text-body-md);color:var(--ink-100);margin-top:var(--space-4);max-width:46ch}
+  .hero__actions{display:grid;gap:var(--space-3);margin-top:var(--space-6)}
+  .hero__line,.hero__line-text{font:var(--fw-black) clamp(1.75rem,7.4vw,2.5rem)/var(--lh-tight) var(--font-display);letter-spacing:var(--ls-tight);color:var(--ink-0);text-wrap:balance}
+  .hero__line,.hero__end{opacity:0;visibility:hidden}
+
+  /* Checklist: mobiel een smalle stippenbalk boven de tekst. */
+  .hero__check{order:-1}
+  .hero__check-title{display:none}
+  .hero__check ol{list-style:none;margin:0 0 0 -14px;padding:0;display:flex}
+  .hero__check button{display:grid;place-items:center;width:44px;height:44px;background:none;border:0;padding:0;color:var(--ink-0);cursor:pointer}
+  .hero__tick{display:grid;place-items:center;width:14px;height:14px;border-radius:var(--radius-round);border:1.5px solid var(--ink-500);color:transparent;transition:background var(--dur-base) var(--ease-out),border-color var(--dur-base),transform var(--dur-base) var(--ease-out)}
+  .hero__check .is-on .hero__tick{background:var(--teal-500);border-color:var(--teal-500);transform:scale(1.15)}
+  .hero__tick :global(svg){display:none}
+  .hero__check-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+  /* Startbeeld zolang de animatie nog laadt (alleen met JavaScript en zonder reduced motion). */
+  .hero.is-pre :global(.room--dark),.hero.is-pre :global(.bags),.hero.is-pre :global(.rails),.hero.is-pre :global(.tablets),.hero.is-pre :global(.leds),.hero.is-pre :global(.brand),.hero.is-pre :global(.neons),.hero.is-pre :global(.tv),.hero.is-pre :global(.tv-glow){opacity:0}
+  .hero.is-pre :global(.lights){opacity:.45}
+
+  @media (min-width:1024px){
+    .hero.is-animated{height:450vh}
+    .hero__scene{inset:0;height:auto}
+    .hero__scene :global(.scene--desktop){display:block}
+    .hero__scene :global(.scene--mobile){display:none}
+    .hero__content{inset:0;padding:72px 0 0;display:grid;align-items:center;background:linear-gradient(90deg,rgba(5,6,7,.88) 0,rgba(5,6,7,.82) 30%,rgba(5,6,7,0) 56%)}
+    .hero__grid{position:relative;height:100%;align-items:center}
+    .hero__text{max-width:620px;align-items:center}
+    .hero__h1{font-size:clamp(2.75rem,1rem + 2.7vw,3.75rem)}
+    .hero__lead{font:var(--text-body-lg);color:var(--ink-100)}
+    .hero__actions{display:flex;flex-wrap:wrap;margin-top:var(--space-8)}
+    .hero__line,.hero__line-text{font-size:clamp(2.75rem,1rem + 3vw,4.25rem);max-width:12ch}
+    .hero__check{order:0;position:absolute;right:0;bottom:var(--space-10);padding:var(--space-5) var(--space-5) var(--space-3);border:1px solid var(--ink-700);border-radius:var(--radius-lg);background:rgba(5,6,7,.74);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+    .hero__check-title{display:block;font:var(--fw-extrabold) var(--fs-md)/1.2 var(--font-display);color:var(--ink-0);margin-bottom:var(--space-2)}
+    .hero__check ol{display:grid;margin:0}
+    .hero__check button{display:flex;justify-content:flex-start;gap:var(--space-3);width:100%;height:auto;min-height:40px;font:var(--text-body-md);color:var(--ink-300);transition:color var(--dur-base)}
+    .hero__check button:hover,.hero__check .is-on{color:var(--ink-0)}
+    .hero__tick{width:22px;height:22px;transform:none}
+    .hero__check .is-on .hero__tick{color:var(--ink-950);transform:none}
+    .hero__tick :global(svg){display:block}
+    .hero__check-label{position:static;width:auto;height:auto;clip-path:none}
+  }
+</style>
+<script>
+  import { track } from '../../lib/submit';
+  const hero = document.querySelector<HTMLElement>('[data-hero]')!;
+  const checks = [...hero.querySelectorAll<HTMLElement>('[data-check]')];
+  // Tijdstip (0 tot 5) waarop elk vinkje aangaat, en de stap waar een klik naartoe scrolt.
+  const CHECK_AT = [1.5, 2.5, 3.4, 4.4, 4.8], CHECK_STEP = [2, 3, 4, 4.7, 5], END = 5.2;
+
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const [{ gsap }, { ScrollTrigger }] = await Promise.all([import('gsap'), import('gsap/ScrollTrigger')]);
+    gsap.registerPlugin(ScrollTrigger);
+    const mm = gsap.matchMedia();
+    mm.add({ desktop: '(min-width: 1024px)', mobile: '(max-width: 1023.98px)' }, (ctx) => {
+      const desktop = ctx.conditions!.desktop;
+      const svg = hero.querySelector<SVGSVGElement>(desktop ? '.scene--desktop' : '.scene--mobile')!;
+      const q = (s: string) => [...svg.querySelectorAll<SVGElement>(s)];
+      const { tvx, tvy } = svg.dataset;
+      hero.classList.add('is-animated');
+      hero.classList.remove('is-pre');
+
+      const paintChecks = (t: number) => checks.forEach((c, i) => c.classList.toggle('is-on', t >= CHECK_AT[i]));
+      paintChecks(0);
+      const tl = gsap.timeline({
+        defaults: { ease: 'power2.out' },
+        scrollTrigger: {
+          trigger: hero, start: 'top top', end: 'bottom bottom', scrub: 0.6,
+          onUpdate: () => paintChecks(tl.time()),
+        },
+      });
+      const show = (el: Element, at: number, out?: number) => {
+        tl.fromTo(el, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.25 }, at);
+        if (out) tl.to(el, { autoAlpha: 0, y: -24, duration: 0.2, ease: 'power2.in' }, out);
+      };
+      // Stap 0 naar 1: tekst maakt plaats, de hal wordt donker, neonlijnen tekenen zich.
+      tl.to('[data-intro]', { autoAlpha: 0, y: -24, duration: 0.25, ease: 'power2.in' }, 0.02);
+      tl.fromTo(q('.room--dark'), { opacity: 0 }, { opacity: 1, duration: 0.8, ease: 'none' }, 0.1);
+      tl.fromTo(q('.neons'), { opacity: 0 }, { opacity: 1, duration: 0.05 }, 0.15);
+      tl.fromTo(q('.neon'), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.7, stagger: 0.03, ease: 'power1.inOut' }, 0.15);
+      tl.fromTo(q('.lights'), { opacity: 0.45 }, { opacity: 0.25, duration: 0.6 }, 0.2);
+      const lines = hero.querySelectorAll('[data-line]');
+      show(lines[0], 0.3, 0.85);
+      // Stap 2: rails en bokszakken hangen in en schommelen licht uit.
+      tl.fromTo(q('.rails'), { opacity: 0 }, { opacity: 1, duration: 0.2 }, 1);
+      q('.bag').reverse().forEach((bag, i) => {
+        const o = `${bag.dataset.ox} ${bag.dataset.oy}`;
+        tl.fromTo(bag, { opacity: 0, y: -50, rotation: i % 2 ? -5 : 5, svgOrigin: o }, { opacity: 1, y: 0, duration: 0.22 }, 1.05 + i * 0.07);
+        tl.to(bag, { rotation: 0, duration: 0.5, ease: 'elastic.out(1,0.45)' }, 1.15 + i * 0.07);
+      });
+      tl.set(q('.bags'), { opacity: 1 }, 0);
+      show(lines[1], 1.05, 1.85);
+      // Stap 3: tablets lichten op.
+      tl.set(q('.tablets'), { opacity: 1 }, 0);
+      tl.fromTo(q('.tablet'), { opacity: 0 }, { opacity: 1, duration: 0.3, stagger: 0.06 }, 2);
+      show(lines[2], 2.05, 2.85);
+      // Stap 4: TV gaat aan, de camera rijdt erheen en de scores lopen op.
+      const cam = q('.cam');
+      tl.fromTo(q('.tv'), { opacity: 0 }, { opacity: 1, duration: 0.15 }, 2.95);
+      tl.fromTo(q('.tv-off'), { opacity: 1 }, { opacity: 0, duration: 0.3 }, 3);
+      tl.fromTo(q('.tv-glow'), { opacity: 0 }, { opacity: 0.14, duration: 0.4 }, 3);
+      tl.fromTo(cam, { scale: 1, svgOrigin: `${tvx} ${tvy}` }, { scale: desktop ? 2.5 : 2.9, duration: 0.7, ease: 'power2.inOut' }, 3);
+      const nums = q('.tv-num'), timer = svg.querySelector('[data-timer]')!, count = { p: 0 };
+      const paint = () => {
+        nums.forEach((n) => (n.textContent = String(Math.round(Number(n.dataset.to) * count.p))));
+        const s = Math.round(103 * count.p);
+        timer.textContent = `00:0${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+      };
+      tl.fromTo(count, { p: 0 }, { p: 1, duration: 0.9, ease: 'none', onUpdate: paint }, 3.15);
+      show(lines[3], 3.1, 3.9);
+      // Stap 5: camera terug, ledstrips en plafondlicht aan, logo op de wand, knoppen terug.
+      tl.to(cam, { scale: 1, duration: 0.6, ease: 'power2.inOut' }, 4);
+      tl.fromTo(q('.leds'), { opacity: 0 }, { opacity: 1, duration: 0.5 }, 4.15);
+      tl.to(q('.lights'), { opacity: 1, duration: 0.5 }, 4.15);
+      tl.fromTo(q('.brand'), { opacity: 0 }, { opacity: 1, duration: 0.3 }, 4.6);
+      show(hero.querySelector('[data-end]')!, 4.55);
+      tl.to({}, { duration: 0.1 }, END - 0.1);
+
+      const jump = (i: number) => () => {
+        const top = hero.getBoundingClientRect().top + scrollY;
+        scrollTo({ top: top + (hero.offsetHeight - innerHeight) * (CHECK_STEP[i] / END), behavior: 'smooth' });
+        track('hero_check', { item: i + 1 });
+      };
+      const handlers = checks.map((_, i) => jump(i));
+      checks.forEach((c, i) => c.addEventListener('click', handlers[i]));
+      return () => {
+        checks.forEach((c, i) => { c.removeEventListener('click', handlers[i]); c.classList.add('is-on'); });
+        hero.classList.remove('is-animated');
+      };
+    });
+  }
+</script>

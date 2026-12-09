@@ -1,20 +1,38 @@
 ---
 import '../styles/global.css';
-interface Props { title: string; description?: string; dark?: boolean }
-const { title, description = 'Interactieve boxing zones voor fitnessclubs.', dark = false } = Astro.props;
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+interface Props { title: string; description?: string; image?: string; compactHeader?: boolean; footer?: boolean }
+const { title, description = 'Interactieve boxing zones voor fitnessclubs. Meer dan 450 clubs in 12 landen werken met NextRound.', image = '/media/cases/ruitersbos/ruitersbos-les-actie.jpg', compactHeader = false, footer = true } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(image, Astro.site).href;
 ---
 <!doctype html>
 <html lang="nl">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="NextRound" />
+    <meta property="og:locale" content="nl_NL" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#050607" />
     <link rel="icon" type="image/png" href="/brand/app-icon.png" />
     <link rel="preload" href="/fonts/Canaro-Book.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/Canaro-Black.woff2" as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
   </head>
-  <body class:list={[{ 'is-dark': dark }]}>
-    <slot />
+  <body>
+    <a class="skip-link" href="#main">Naar de inhoud</a>
+    <Header compact={compactHeader} />
+    <main id="main"><slot /></main>
+    {footer && <Footer />}
   </body>
 </html>

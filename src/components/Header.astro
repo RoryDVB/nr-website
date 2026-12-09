@@ -1,0 +1,70 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+// Mogelijkheden, Ervaar NextRound en Over ons krijgen later eigen pagina's. Tot dan alleen links die ergens landen.
+const links = [
+  { href: '/#opstellingen', label: 'Mogelijkheden' },
+  { href: '/#ervaar', label: 'Ervaar NextRound' },
+  { href: '/projecten', label: 'Projecten' },
+];
+const path = Astro.url.pathname;
+---
+<header class:list={['site-header', { 'is-compact': compact }]} data-header>
+  <div class="container site-header__in">
+    <a class="site-header__logo" href="/" aria-label="NextRound, naar de homepage"><Logo height={22} /></a>
+    <nav class="site-nav" id="site-nav" aria-label="Hoofdmenu">
+      {links.map((l) => <a href={l.href} aria-current={path.startsWith(l.href) && !l.href.includes('#') ? 'page' : undefined}>{l.label}</a>)}
+      <a class="btn btn--outline site-nav__demo" href="/#demo">Plan een demo</a>
+    </nav>
+    <div class="site-header__actions">
+      <a class="btn btn--primary btn--sm" href="/concept-studio">Ontwerp je box zone</a>
+      <a class="btn btn--outline btn--sm site-header__demo" href="/#demo">Plan een demo</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+        <span class="menu-btn__open"><Icon name="menu" /></span><span class="menu-btn__close"><Icon name="x" /></span>
+      </button>
+    </div>
+  </div>
+</header>
+<style>
+  .site-header{position:fixed;inset:0 0 auto;z-index:50;color:var(--ink-0);transition:background var(--dur-base) var(--ease-standard)}
+  .site-header.is-scrolled,.site-header.is-open{background:rgba(5,6,7,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  .site-header__in{display:flex;align-items:center;gap:var(--space-8);height:72px}
+  .is-compact .site-header__in{height:60px}
+  .site-header__logo{color:var(--ink-0);display:inline-flex;padding-block:var(--space-3)}
+  .site-nav{display:flex;gap:var(--space-8);margin-right:auto}
+  .site-nav a:not(.btn){color:var(--ink-100);font:var(--fw-medium) var(--fs-base)/1 var(--font-sans);padding-block:var(--space-4);background:linear-gradient(var(--teal-400),var(--teal-400)) 0 calc(100% - 8px)/0 2px no-repeat;transition:background-size var(--dur-slow) var(--ease-out),color var(--dur-fast)}
+  .site-nav a:not(.btn):hover,.site-nav a[aria-current]{color:var(--ink-0);background-size:100% 2px}
+  .site-nav__demo{display:none}
+  .site-header__actions{display:flex;align-items:center;gap:var(--space-3);margin-left:auto}
+  .menu-btn{display:none;width:44px;height:44px;place-items:center;background:none;border:0;color:var(--ink-0);cursor:pointer}
+  .menu-btn__close,.is-open .menu-btn__open{display:none}
+  .is-open .menu-btn__close{display:block}
+  .site-header :focus-visible{box-shadow:0 0 0 3px var(--teal-400)}
+  @media (max-width:1023px){
+    .site-header__in{gap:var(--space-3);height:64px}
+    .site-header__demo{display:none}
+    .menu-btn{display:grid}
+    .site-header__actions .btn{padding-inline:16px}
+    .site-nav{position:fixed;inset:64px 0 0;height:calc(100dvh - 64px);flex-direction:column;gap:0;padding:var(--space-8) 20px;background:var(--ink-950);visibility:hidden;opacity:0;transition:opacity var(--dur-base) var(--ease-standard),visibility 0s var(--dur-base)}
+    .is-open .site-nav{visibility:visible;opacity:1;transition-delay:0s}
+    .site-nav a:not(.btn){font:var(--fw-black) var(--fs-2xl)/1.2 var(--font-display);letter-spacing:var(--ls-tight);padding-block:var(--space-4);background:none;border-bottom:1px solid var(--ink-800)}
+    .site-nav__demo{display:inline-flex;margin-top:var(--space-8)}
+  }
+</style>
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]')!;
+  const btn = header.querySelector<HTMLButtonElement>('.menu-btn')!;
+  const onScroll = () => header.classList.toggle('is-scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  const setOpen = (open: boolean) => {
+    header.classList.toggle('is-open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+  };
+  btn.addEventListener('click', () => setOpen(!header.classList.contains('is-open')));
+  header.querySelectorAll('.site-nav a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+</script>
