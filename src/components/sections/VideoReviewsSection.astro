@@ -1,18 +1,20 @@
 ---
-import Section from '../Section.astro';
 import Button from '../Button.astro';
 import VideoReviews from '../reviews/VideoReviews.astro';
 ---
-<Section tone="dark" class="vrs" labelledby="clubs-kop">
-  <div class="section-head">
-    <h2 class="h-lg" id="clubs-kop">Clubs die het al doen</h2>
-    <p class="lead">Bij Fysiotherapie Ruitersbos in Oosterhout hangen zes NextRound-systemen. De trainer en de sporters vertellen zelf hoe dat gaat.</p>
+<section class="section tone-dark vrs" aria-labelledby="clubs-kop">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="h-caps" id="clubs-kop">Clubs die het <em>al doen</em></h2>
+      <p class="lead">Bij Fysiotherapie Ruitersbos in Oosterhout hangen zes NextRound-systemen. De trainer en de sporters vertellen zelf hoe dat gaat.</p>
+    </div>
+    <VideoReviews />
+    <p class="vrs__cta"><Button href="/projecten/fysiotherapie-ruitersbos" variant="outline">Lees het verhaal van Ruitersbos</Button></p>
   </div>
-  <VideoReviews />
-  <p class="vrs__cta"><Button href="/projecten/fysiotherapie-ruitersbos" variant="outline">Lees het verhaal van Ruitersbos</Button></p>
-</Section>
+</section>
 <style>
-  :global(.vrs){border-top:1px solid var(--ink-800)}
+  .vrs{background:radial-gradient(70% 55% at 100% 45%,rgba(32,182,179,.28),transparent 70%),linear-gradient(180deg,var(--site-slate) 0%,var(--ink-950) 38%,var(--ink-950) 100%)}
+  .vrs .lead{max-width:52ch}
   .vrs__cta{display:flex;justify-content:center;margin-top:var(--space-12)}
   @media (max-width:767px){.vrs__cta :global(.btn){width:100%}}
 </style>

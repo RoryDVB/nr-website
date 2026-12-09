@@ -1,95 +1,95 @@
 ---
-// Rustige quote-slider (04-reviews.md). Eén review tegelijk, geen autoplay.
+// Reviewkaarten: drie naast elkaar op desktop, horizontaal te scrollen met pijlen, schuift zelf door.
+// Alleen echte reviews (status 'bestaand'). De voorbeeldreview staat alleen in het ReviewBlock van de case.
 import Icon from '../Icon.astro';
-import { zichtbareReviews } from '../../data/reviews';
-const lijst = zichtbareReviews();
+import { reviews } from '../../data/reviews';
+// Kaarten met foto eerst, zodat de eerste drie op desktop een foto hebben.
+const lijst = reviews.filter((r) => r.status === 'bestaand').sort((a, b) => Number(!!b.photo) - Number(!!a.photo));
 ---
-{lijst.length > 0 && (
-  <section class="section review-slider" aria-labelledby="reviews-kop">
-    <div class="container">
+<section class="section has-bgword reviews" aria-labelledby="reviews-kop">
+  <span class="bgword" aria-hidden="true">Reviews</span>
+  <div class="container">
+    <div class="reviews__head">
       <h2 class="h-lg" id="reviews-kop">Wat clubs ervan zeggen</h2>
-      <div class="rs" role="region" aria-roledescription="carousel" aria-label="Reviews van clubs" tabindex="0" data-review-slider>
-        <span class="rs__mark" aria-hidden="true">“</span>
-        <ul class="rs__slides">
-          {lijst.map((r, i) => (
-            <li class:list={['rs__slide', { 'is-active': i === 0 }]} role="group" aria-roledescription="slide" aria-label={`${i + 1} van ${lijst.length}`}>
-              <figure class:list={{ 'is-voorbeeld': r.status === 'voorbeeld' }}>
-                {r.status === 'voorbeeld' && <span class="voorbeeld-label">Voorbeeldtekst</span>}
-                <blockquote><p>{r.short ?? r.quote}</p></blockquote>
-                <figcaption>
-                  <strong>{r.name}</strong>
-                  <span>{[r.role, r.club, r.place].filter(Boolean).join(', ')}</span>
-                  {r.caseUrl && <a class="text-link" href={r.caseUrl}>Lees het verhaal</a>}
-                </figcaption>
-              </figure>
-            </li>
-          ))}
-        </ul>
-        {lijst.length > 1 && (
-          <div class="rs__nav">
-            <button class="icon-btn" type="button" aria-label="Vorige" data-prev><Icon name="arrow-left" /></button>
-            <div class="rs__dots">
-              {lijst.map((_, i) => <button type="button" class:list={{ 'is-active': i === 0 }} aria-label={`Review ${i + 1}`} data-dot={i} />)}
-            </div>
-            <button class="icon-btn" type="button" aria-label="Volgende" data-next><Icon name="arrow-right" /></button>
-          </div>
-        )}
-        <p class="sr-only" aria-live="polite" data-live></p>
+      <div class="reviews__nav">
+        <button class="icon-btn" type="button" aria-label="Vorige reviews" data-prev><Icon name="arrow-left" /></button>
+        <button class="icon-btn" type="button" aria-label="Volgende reviews" data-next><Icon name="arrow-right" /></button>
       </div>
     </div>
-  </section>
-)}
+  </div>
+  <ul class="reviews__track" tabindex="0" aria-label="Reviews van clubs, horizontaal te scrollen" data-reviews>
+    {lijst.map((r) => (
+      <li>
+        <figure class="review">
+          {r.photo && (
+            <picture class="review__photo"><source srcset={`${r.photo}.webp`} type="image/webp" /><img src={`${r.photo}.jpg`} alt={r.photoAlt} style={r.photoPos && `object-position:${r.photoPos}`} width="800" height="600" loading="lazy" /></picture>
+          )}
+          <div class="review__body">
+            <p class="review__stars"><span class="sr-only">5 van 5 sterren</span><span aria-hidden="true">★★★★★</span>{r.source && <small>{r.source}-review</small>}</p>
+            <blockquote><p>{r.short ?? r.quote}</p></blockquote>
+            <figcaption>
+              {r.avatar && <picture><source srcset={`${r.avatar}.webp`} type="image/webp" /><img src={`${r.avatar}.jpg`} alt="" width="48" height="48" loading="lazy" /></picture>}
+              <span><strong>{r.name}</strong><span>{[r.role, r.club, r.place].filter(Boolean).join(', ')}</span></span>
+            </figcaption>
+          </div>
+        </figure>
+      </li>
+    ))}
+  </ul>
+</section>
 <style>
-  .review-slider{overflow:hidden}
-  .rs{position:relative;margin-top:var(--space-10);touch-action:pan-y;border-radius:var(--radius-md)}
-    .rs__slides{z-index:1}
-  .rs__mark{position:absolute;right:0;top:-.12em;font:var(--fw-black) clamp(9rem,22vw,20rem)/1 var(--font-display);color:var(--teal-100);pointer-events:none;user-select:none}
-  .rs__slides{list-style:none;margin:0;padding:0;display:grid;position:relative}
-  /* Zonder JavaScript staan de reviews onder elkaar; met JavaScript op elkaar met een zachte fade. */
-  .rs__slide{padding-block:var(--space-6)}
-  .is-ready .rs__slide{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity var(--dur-slow) var(--ease-out),visibility 0s var(--dur-slow)}
-  .is-ready .rs__slide.is-active{opacity:1;visibility:visible;transition-delay:0s}
-  figure{display:grid;gap:var(--space-6);max-width:960px}
-  blockquote{margin:0}
-  blockquote p{font:var(--fw-bold) clamp(1.375rem,1rem + 1.8vw,2.5rem)/1.25 var(--font-display);letter-spacing:var(--ls-snug);color:var(--text-strong);text-wrap:pretty}
-  figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--space-1) var(--space-4);font:var(--text-body-md)}
-  figcaption strong{color:var(--text-strong);font-weight:var(--fw-bold)}
-  figcaption span{color:var(--text-muted)}
-  figcaption a{padding-block:var(--space-3)}
-  .rs__nav{display:flex;align-items:center;gap:var(--space-5);margin-top:var(--space-8)}
-  .rs__dots{display:flex}
-  .rs__dots button{width:44px;height:44px;display:grid;place-items:center;background:none;border:0;cursor:pointer;padding:0;margin-inline:-12px}
-  .rs__dots button::before{content:"";width:10px;height:10px;border-radius:var(--radius-round);background:var(--ink-300);transition:background var(--dur-base),transform var(--dur-base) var(--ease-out)}
-  .rs__dots button.is-active::before{background:var(--teal-600);transform:scale(1.4)}
-  .rs__dots button:hover::before{background:var(--teal-500)}
-  @media (prefers-reduced-motion:reduce){.is-ready .rs__slide{transition:none}}
+  .reviews{background:linear-gradient(180deg,var(--teal-50) 0%,var(--ink-0) 55%,var(--gold-50) 100%)}
+  .reviews .bgword{color:var(--teal-500);opacity:.1}
+  .reviews__head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:var(--space-5);margin-bottom:var(--space-10)}
+  .reviews__nav{display:flex;gap:var(--space-3)}
+  /* De rij loopt door tot de schermrand; de eerste kaart lijnt uit met de container. */
+  .reviews__track{--gap:var(--space-5);--pad:max(20px,(100vw - var(--container-max)) / 2);position:relative;z-index:1;list-style:none;margin:0;padding:var(--space-2) var(--pad) var(--space-8);
+    display:grid;grid-auto-flow:column;grid-auto-columns:min(84vw,400px);gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);scrollbar-width:none}
+  .reviews__track::-webkit-scrollbar{display:none}
+  .reviews__track li{scroll-snap-align:start;display:grid}
+  .review{margin:0;display:flex;flex-direction:column;border-radius:var(--radius-xl);background:var(--ink-0);border:1px solid var(--border-subtle);box-shadow:0 18px 40px rgba(5,6,7,.07);overflow:hidden;transition:transform var(--dur-base) var(--ease-out),box-shadow var(--dur-base)}
+  .review:hover{transform:translateY(-4px);box-shadow:0 26px 54px rgba(5,6,7,.12)}
+  .review__photo{overflow:hidden;aspect-ratio:4/3;background:var(--ink-900)}
+  .review__photo img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;transition:transform var(--dur-slow) var(--ease-out)}
+  .review:hover .review__photo img{transform:scale(1.03)}
+  .review__body{flex:1;display:grid;grid-template-rows:auto 1fr auto;gap:var(--space-4);padding:var(--space-6)}
+  .review__stars{display:flex;align-items:center;gap:var(--space-3);color:var(--gold-600);font-size:var(--fs-lg);letter-spacing:.08em}
+  .review__stars small{font:var(--text-body-sm);letter-spacing:0;color:var(--text-muted)}
+  .review blockquote{margin:0}
+  .review blockquote p{font:var(--text-body-md);color:var(--text-strong);text-wrap:pretty}
+  /* Kaarten zonder foto: de quote mag groter, zodat de rij in balans blijft. */
+  .review:not(:has(.review__photo)) blockquote p{font:var(--fw-bold) var(--fs-xl)/1.4 var(--font-display);letter-spacing:var(--ls-snug)}
+  .review figcaption{display:flex;align-items:center;gap:var(--space-3);padding-top:var(--space-4);border-top:1px solid var(--border-subtle)}
+  .review figcaption img{width:48px;height:48px;border-radius:var(--radius-round);object-fit:cover}
+  .review figcaption > span{display:grid;font:var(--text-body-sm);color:var(--text-muted)}
+  .review figcaption strong{font:var(--fw-bold) var(--fs-base)/1.3 var(--font-sans);color:var(--text-strong)}
+  @media (min-width:1024px){
+    .reviews__track{--gap:var(--space-8);grid-auto-columns:calc((min(100vw - 40px,var(--container-max)) - 2 * var(--gap)) / 3)}
+  }
+  @media (prefers-reduced-motion:reduce){.review,.review__photo img{transition:none}}
 </style>
 <script>
-  document.querySelectorAll<HTMLElement>('[data-review-slider]').forEach((root) => {
-    const slides = [...root.querySelectorAll<HTMLElement>('.rs__slide')];
-    const dots = [...root.querySelectorAll<HTMLElement>('[data-dot]')];
-    const live = root.querySelector<HTMLElement>('[data-live]')!;
-    if (slides.length < 2) return;
-    root.classList.add('is-ready');
-    let i = 0;
-    const go = (n: number) => {
-      i = (n + slides.length) % slides.length;
-      slides.forEach((s, k) => s.classList.toggle('is-active', k === i));
-      dots.forEach((d, k) => { d.classList.toggle('is-active', k === i); d.setAttribute('aria-current', String(k === i)); });
-      live.textContent = `Review ${i + 1} van ${slides.length}: ${slides[i].querySelector('strong')?.textContent ?? ''}`;
+  const track = document.querySelector<HTMLElement>('[data-reviews]');
+  if (track) {
+    const root = track.closest('section')!;
+    const step = (dir: number) => {
+      const card = track.querySelector('li')!;
+      const w = card.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap);
+      const end = track.scrollLeft + track.clientWidth >= track.scrollWidth - 8;
+      // Aan het eind terug naar het begin, zodat doorschuiven altijd iets doet.
+      track.scrollTo({ left: dir > 0 && end ? 0 : track.scrollLeft + dir * w, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     };
-    root.querySelector('[data-prev]')!.addEventListener('click', () => go(i - 1));
-    root.querySelector('[data-next]')!.addEventListener('click', () => go(i + 1));
-    dots.forEach((d, k) => d.addEventListener('click', () => go(k)));
-    root.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowLeft') go(i - 1);
-      if (e.key === 'ArrowRight') go(i + 1);
-    });
-    let x0: number | null = null;
-    root.addEventListener('pointerdown', (e) => { x0 = e.clientX; });
-    root.addEventListener('pointerup', (e) => {
-      if (x0 !== null && Math.abs(e.clientX - x0) > 48) go(i + (e.clientX < x0 ? 1 : -1));
-      x0 = null;
-    });
-  });
+    // Schuift zelf door tot de bezoeker het overneemt; pauzeert bij hover, focus en buiten beeld.
+    let auto = !matchMedia('(prefers-reduced-motion: reduce)').matches, hold = false, visible = false;
+    const stop = () => (auto = false);
+    root.querySelector('[data-prev]')!.addEventListener('click', () => { stop(); step(-1); });
+    root.querySelector('[data-next]')!.addEventListener('click', () => { stop(); step(1); });
+    ['pointerdown', 'wheel', 'keydown', 'touchstart'].forEach((ev) => track.addEventListener(ev, stop, { passive: true }));
+    root.addEventListener('pointerenter', () => (hold = true));
+    root.addEventListener('pointerleave', () => (hold = false));
+    root.addEventListener('focusin', () => (hold = true));
+    root.addEventListener('focusout', () => (hold = false));
+    new IntersectionObserver(([e]) => (visible = e.isIntersecting), { threshold: 0.4 }).observe(track);
+    const timer = setInterval(() => { if (!auto) return clearInterval(timer); if (visible && !hold && !document.hidden) step(1); }, 4500);
+  }
 </script>

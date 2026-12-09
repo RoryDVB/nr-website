@@ -4,25 +4,26 @@
 // De ouder moet `position: relative; isolation: isolate; overflow: hidden` hebben (of gebruik <section class="has-circuit">).
 // Midden is uitgespaard met een radiaal masker, zodat koppen en knoppen leesbaar blijven.
 import svg from '../assets/brand/circuit-pattern.svg?raw';
-interface Props { opacity?: number; clear?: number }
+interface Props { opacity?: number; clear?: number; bleed?: number }
 // clear = hoe groot het rustige midden is (percentage van het masker), standaard 55
-const { opacity = 0.9, clear = 55 } = Astro.props;
+// bleed = aantal px dat het patroon boven de sectie uitsteekt en daar langzaam infadet
+const { opacity = 0.9, clear = 55, bleed = 0 } = Astro.props;
 ---
-<div class="circuit" aria-hidden="true" style={`--circuit-opacity:${opacity};--circuit-clear:${clear}%`} set:html={svg} data-circuit />
+<div class="circuit" aria-hidden="true" style={`--circuit-opacity:${opacity};--circuit-clear:${clear}%;--circuit-bleed:${bleed}px`} set:html={svg} data-circuit />
 <style>
   .circuit{
-    position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:var(--circuit-opacity);
-    -webkit-mask-image:radial-gradient(ellipse at center,transparent 0%,#000 var(--circuit-clear));
-            mask-image:radial-gradient(ellipse at center,transparent 0%,#000 var(--circuit-clear));
+    position:absolute;inset:calc(var(--circuit-bleed) * -1) 0 0;z-index:-1;pointer-events:none;opacity:var(--circuit-opacity);
+    --m-fade:linear-gradient(to bottom,transparent 0,#000 calc(var(--circuit-bleed) * 1.6));
+    --m-clear:radial-gradient(ellipse at 50% calc(50% + var(--circuit-bleed) / 2),transparent 0%,#000 var(--circuit-clear));
+    -webkit-mask-image:var(--m-fade),var(--m-clear);mask-image:var(--m-fade),var(--m-clear);
+    -webkit-mask-composite:source-in;mask-composite:intersect;
   }
   .circuit :global(svg){width:100%;height:100%;display:block}
   /* Pauzeer alle animaties zolang de sectie buiten beeld is (scheelt CPU op mobiel). */
   .circuit.is-paused :global(*){animation-play-state:paused !important}
   @media (max-width: 767px){
     /* Op mobiel staat tekst vaak over de volle breedte: masker iets ruimer en patroon iets zachter. */
-    .circuit{opacity:calc(var(--circuit-opacity) * .7);
-      -webkit-mask-image:radial-gradient(ellipse 90% 70% at center,transparent 0%,#000 75%);
-              mask-image:radial-gradient(ellipse 90% 70% at center,transparent 0%,#000 75%)}
+    .circuit{opacity:calc(var(--circuit-opacity) * .7);--m-clear:radial-gradient(ellipse 90% 70% at 50% calc(50% + var(--circuit-bleed) / 2),transparent 0%,#000 75%)}
   }
 </style>
 <script>

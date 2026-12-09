@@ -1,44 +1,51 @@
 ---
-// Teaser voor "Ervaar NextRound". De game en de softwaredemo zelf volgen in een latere fase.
-import Section from '../Section.astro';
+// "Ervaar NextRound": echte trainingsfoto's naast de twee teasers. De game en de softwaredemo zelf volgen later.
+const foto = (naam: string) => `/media/photos/${naam}`;
 ---
-<Section tone="dark" id="ervaar" labelledby="ervaar-kop">
-  <div class="section-head"><h2 class="h-lg" id="ervaar-kop">Voel de competitie, zie de software</h2></div>
-  <div class="exp">
-    <article class="exp__card">
-      <div class="exp__bars" aria-hidden="true">{[62, 38, 88, 54, 30].map((h, i) => <i style={`--h:${h}%;--d:${i * 0.18}s`} />)}</div>
-      <div class="exp__body">
-        <h3 class="h-md">Speed Challenge</h3>
-        <p>10 seconden. Zoveel mogelijk stoten. Versla de groep.</p>
-        <p class="exp__soon">Binnenkort speelbaar</p>
+<section class="section tone-dark has-bgword exp" id="ervaar" aria-labelledby="ervaar-kop">
+  <span class="bgword" aria-hidden="true">Ervaar</span>
+  <div class="container exp__in">
+    <div class="exp__text">
+      <h2 class="h-lg" id="ervaar-kop">Voel de competitie, zie de software</h2>
+      <ul class="exp__list">
+        <li>
+          <h3 class="h-md">Speed Challenge</h3>
+          <p>10 seconden. Zoveel mogelijk stoten. Versla de groep.</p>
+          <p class="exp__soon">Binnenkort speelbaar</p>
+        </li>
+        <li>
+          <h3 class="h-md">Training App en Group App</h3>
+          <p>Elke bokszak heeft een eigen tablet. De groep ziet de scores live op het grote scherm.</p>
+          <p class="exp__soon">Demo volgt binnenkort</p>
+        </li>
+      </ul>
+    </div>
+    <div class="exp__collage">
+      <div class="media-frame exp__a">
+        <picture><source srcset={`${foto('training-groot-scherm')}.webp`} type="image/webp" /><img src={`${foto('training-groot-scherm')}.jpg`} alt="Trainer houdt de NextRound-bokszak vast terwijl een sporter trapt, met de scores op een groot scherm erachter" width="1200" height="1800" loading="lazy" /></picture>
       </div>
-    </article>
-    <article class="exp__card">
-      <picture>
-        <source srcset="/media/cases/ruitersbos/ruitersbos-tablet-live-data.webp" type="image/webp" />
-        <img src="/media/cases/ruitersbos/ruitersbos-tablet-live-data.jpg" alt="Tablet aan de wand met live groepsdata tijdens een les bij Fysiotherapie Ruitersbos" width="1080" height="1920" loading="lazy" />
-      </picture>
-      <div class="exp__body">
-        <h3 class="h-md">Training App en Group App</h3>
-        <p>Elke bokszak heeft een eigen tablet. De groep ziet de scores live op het grote scherm.</p>
-        <p class="exp__soon">Demo volgt binnenkort</p>
-      </div>
-    </article>
+      <picture class="exp__b"><source srcset={`${foto('stoot-met-timer')}.webp`} type="image/webp" /><img src={`${foto('stoot-met-timer')}.jpg`} alt="Sporter stoot op de NextRound-bokszak, op het scherm loopt de timer" width="1000" height="1500" loading="lazy" /></picture>
+    </div>
   </div>
-</Section>
+</section>
 <style>
-  .exp{display:grid;gap:var(--space-5)}
-  .exp__card{display:grid;grid-template-rows:auto 1fr;border:1px solid var(--ink-800);border-radius:var(--radius-xl);background:var(--ink-900);overflow:hidden}
-  .exp__card picture,.exp__bars{height:260px;overflow:hidden}
-  .exp__card img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;transition:transform var(--dur-slow) var(--ease-out)}
-  .exp__card:hover img{transform:scale(1.03)}
-  .exp__bars{display:flex;align-items:flex-end;justify-content:center;gap:var(--space-4);padding:var(--space-8) var(--space-8) 0;background:var(--ink-950)}
-  .exp__bars i{flex:0 1 56px;height:var(--h);border-radius:var(--radius-sm) var(--radius-sm) 0 0;background:var(--teal-500);transform-origin:50% 100%;animation:exp-bar 3.2s var(--ease-in-out) var(--d) infinite}
-  .exp__bars i:nth-child(3){background:var(--gold-500)}
-  .exp__bars i:nth-child(2),.exp__bars i:nth-child(5){background:var(--ink-600)}
-  @keyframes exp-bar{0%,100%{transform:scaleY(.72)}45%{transform:scaleY(1)}}
-  .exp__body{display:grid;gap:var(--space-3);align-content:start;padding:var(--space-6)}
-  .exp__soon{font:var(--text-label);color:var(--teal-300);margin-top:var(--space-2)}
-  @media (min-width:768px){.exp{grid-template-columns:1fr 1fr;gap:var(--space-8)}.exp__card picture,.exp__bars{height:340px}.exp__body{padding:var(--space-8)}}
-  @media (prefers-reduced-motion:reduce){.exp__bars i{animation:none}}
+  .exp{background:linear-gradient(180deg,#0b4a48 0%,var(--site-slate) 26%,var(--site-slate) 100%)}
+  .exp__in{display:grid;gap:var(--space-16)}
+  .exp__text{display:grid;gap:var(--space-10);align-content:center}
+  .exp__list{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-8)}
+  .exp__list li{display:grid;gap:var(--space-2);padding-left:var(--space-5);border-left:3px solid var(--teal-500)}
+  .exp__list li:last-child{border-color:var(--gold-500)}
+  .exp__list p{color:var(--ink-200)}
+  .exp__soon{font:var(--text-label);color:var(--teal-300) !important;margin-top:var(--space-1)}
+  /* Collage: grote foto met verlooprand, kleinere foto er schuin overheen, gouden gloed erachter. */
+  .exp__collage{position:relative;isolation:isolate;padding:0 0 12% 14%}
+  .exp__collage::before{content:"";position:absolute;inset:-12% -20% -6% -10%;z-index:-1;background:radial-gradient(closest-side,rgba(255,189,43,.34),transparent 72%)}
+  .exp__a img{aspect-ratio:4/5;object-fit:cover;object-position:50% 40%}
+  .exp__b{position:absolute;left:0;bottom:0;width:46%;transform:rotate(-4deg);transition:transform var(--dur-slow) var(--ease-out)}
+  .exp__b img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:var(--radius-lg);box-shadow:0 24px 60px rgba(0,0,0,.55)}
+  .exp__collage:hover .exp__b{transform:rotate(-1deg) translateY(-6px)}
+  @media (min-width:1024px){
+    .exp__in{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:var(--space-20);align-items:center}
+  }
+  @media (prefers-reduced-motion:reduce){.exp__b{transition:none}}
 </style>

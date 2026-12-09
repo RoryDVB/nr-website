@@ -100,3 +100,13 @@ body{overflow-x:clip}
 
 /* base.css zet img op display:block; het hidden-attribuut moet altijd winnen. */
 [hidden]{display:none !important}
+
+/* Speelse typografie en kleurvlakken (feedback ronde 2, naar de huidige site). */
+:root{--site-slate:#1b2324}
+.h-caps{font:var(--fw-black) clamp(2.5rem,1rem + 6.4vw,7rem)/.94 var(--font-display);letter-spacing:-.02em;text-transform:uppercase;text-wrap:balance;color:var(--text-strong)}
+.tone-dark .h-caps{color:var(--ink-0)}
+.h-caps em{font-style:normal;color:var(--teal-400)}
+/* Reuzenwoord op de achtergrond, over de volle breedte. Altijd aria-hidden. */
+.bgword{position:absolute;left:50%;top:0;transform:translate(-50%,-18%);font:var(--fw-black) 25vw/1 var(--font-display);letter-spacing:-.03em;text-transform:uppercase;white-space:nowrap;pointer-events:none;user-select:none;color:var(--ink-950);opacity:.55;z-index:0}
+.has-bgword{position:relative;overflow:hidden}
+.has-bgword > .container{position:relative;z-index:1}

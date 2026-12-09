@@ -21,6 +21,15 @@ export interface Review {
   status: ReviewStatus;
   /** Link naar een case op deze site, als die er is. */
   caseUrl?: string;
+  /** Grote foto boven de kaart (pad zonder extensie, webp + jpg). */
+  photo?: string;
+  photoAlt?: string;
+  /** CSS object-position voor de uitsnede, standaard '50% 22%'. */
+  photoPos?: string;
+  /** Klein portret naast de naam (pad zonder extensie). */
+  avatar?: string;
+  /** Waar de review vandaan komt. 'Google' = de Google-reviews van NextRound. */
+  source?: 'Google';
 }
 
 export interface VideoReview {
@@ -51,12 +60,38 @@ export const reviews: Review[] = [
     caseUrl: '/projecten/fysiotherapie-ruitersbos',
   },
   {
+    id: 'robbys-coaching',
+    quote:
+      'Sinds kort hebben we bij Robby’s Coaching in Zwolle de NextRound bokszakken hangen en het is een groot succes! Leden zijn enthousiast en raken nog gemotiveerder doordat ze op de tablet kunnen bijhouden wat de resultaten zijn. Er staan workouts op de tablet, maar je kan ook heel makkelijk eigen trainingen maken. Het contact met Tim en Nilas verloopt probleemloos, makkelijk en snel contact. In te zetten voor zowel beginners als gevorderden!',
+    name: 'Barbara de Vries',
+    club: 'Robby’s Coaching',
+    place: 'Zwolle',
+    status: 'bestaand',
+    source: 'Google',
+    photo: '/media/reviews/robbys-coaching',
+    photoAlt: 'Trainer met stootkussen tijdens een training bij Robby’s Coaching',
+  },
+  {
+    id: 'franklin-lopes',
+    quote:
+      'Simpelweg een fantastische uitvinding. Als personal trainer, gebruik ik het zelf ook. Plus dat al mijn klanten zeer tevreden erover zijn. It’s you against you! Elke keer dat ik op dit bokszak traint. Wil je nog meer hits en harder stoten. Echt een aanrader voor elke boksvereniging en fitnessclub.',
+    name: 'Franklin Lopes',
+    role: 'Personal trainer',
+    club: '',
+    status: 'bestaand',
+    source: 'Google',
+    photo: '/media/reviews/franklin-lopes',
+    photoAlt: 'Portret van personal trainer Franklin Lopes',
+    photoPos: '50% 42%',
+  },
+  {
     id: 'fight-team-amersfoort',
     quote:
       'Meten is (z)weten! Wij hebben NextRound al meer dan 1 jaar bij Fight Team Amersfoort en zijn zeer tevreden. Voor mij als trainer is het fijn om mee te werken, en ook merk ik dat de data van NextRound mijn wedstrijdvechters motiveert om het maximale uit zichzelf te halen. Naast de wedstrijdvoorbereidingen wordt het ook gebruikt om de recreatieve sporters extra te motiveren en te monitoren. Iedereen blijft streven naar hoge resultaten, elke keer weer!',
     short:
       'Meten is (z)weten! Ik merk dat de data van NextRound mijn wedstrijdvechters motiveert om het maximale uit zichzelf te halen.',
     name: 'Thijs van den Brand',
+    avatar: '/media/reviews/thijs-van-den-brand',
     role: 'Trainer',
     club: 'Fight Team Amersfoort',
     place: 'Amersfoort',
@@ -65,12 +100,15 @@ export const reviews: Review[] = [
   {
     id: 'nakama-gym',
     quote:
-      'Toen NextRound op de markt kwam, was ik als ervaren wedstrijdsporter en trainer (door negatieve ervaringen met andere digitale producten) sceptisch over de werking, maar ik besloot het een kans te geven. Vandaag de dag hebben we vier NextRound-systemen in onze sportschool, en we merken dat zowel de wedstrijdsporters als recreatieve sporters als de trainers het systeem omarmen. We zijn van plan om meer NextRound bokszakken aan te schaffen. Dat zegt al genoeg over mijn positieve ervaring met dit product!',
+      'Als wedstrijdsporter en trainer heb ik in mijn carrière veel digitale producten gezien en getest. Vaak zijn ze alleen gericht op de top of zijn ze simpelweg te duur voor reguliere of kleine organisaties. Soms zijn ze leuk, maar de functionaliteit dekt niet wat je zoekt als je digitaal wilt werken met vechtsporten. Toen NextRound op de markt kwam, was ik dan ook sceptisch. Maar na wat aanmoediging van mijn jongere trainer en mijn vriendin, die er vertrouwen in hadden, besloot ik het een kans te geven. Nu hebben we vier NextRound-systemen in onze sportschool en we zijn van plan om er meer aan te schaffen. Dat zegt al genoeg over mijn positieve ervaring met dit product! Het moment dat me echt verraste, was tijdens het plaatsen van de tablets en bokszakken. Ze werden met uiterste precisie gekalibreerd, zodat de kracht en impact gelijkmatig waren. Dit maakt alles duidelijker en voorkomt misverstanden over wie harder of intensiever heeft gewerkt. Enkele maanden later merken we dat zowel wedstrijdsporters als recreatieve sporters het systeem omarmen. Ze kunnen hun trainingsprogressie bijhouden via hun eigen profiel in de app, wat eenvoudig te analyseren is.',
     short:
-      'Vandaag de dag hebben we vier NextRound-systemen in onze sportschool, en we zijn van plan om meer NextRound bokszakken aan te schaffen.',
+      'Toen NextRound op de markt kwam, was ik dan ook sceptisch. ... Nu hebben we vier NextRound-systemen in onze sportschool en we zijn van plan om er meer aan te schaffen. Dat zegt al genoeg over mijn positieve ervaring met dit product!',
     name: 'John Kuipers',
     club: 'Nakama Gym',
     status: 'bestaand',
+    source: 'Google',
+    photo: '/media/reviews/nakama-gym',
+    photoAlt: 'Sporter naast een NextRound-bokszak bij Nakama Gym',
   },
   {
     id: 'powerment-studio',
@@ -79,6 +117,7 @@ export const reviews: Review[] = [
     short:
       'Absolute aanrader om training meetbaar te maken en de kwaliteit van de bokszakken is ook erg goed!',
     name: 'Pim Klement',
+    avatar: '/media/reviews/pim-klement',
     club: 'Powerment Studio',
     place: 'Amersfoort',
     status: 'bestaand',

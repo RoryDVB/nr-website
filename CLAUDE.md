@@ -30,7 +30,7 @@ Overzicht, ontwerprichting en gedeelde componenten: `docs/briefing/00-overzicht.
 - **Merkkleuren:** ink `#050607`, teal `#20B6B3`, goud `#FFBD2B`, wit. Het goud-naar-cyaan verloop (`--brand-gradient`) alleen voor knoprandjes en mediakaders. Rood nooit als merkkleur, alleen in scores.
 - **Lettertype:** alleen Canaro (woff2 in `public/fonts/`). Koppen ExtraBold/Black met strakke tracking, tekst Book.
 - **Logo:** gebruik `src/components/Logo.astro` (inline SVG, letters volgen `color`, middenbalk blijft teal). Geen PNG-logo's in de layout.
-- **Feiten:** NextRound draait bij meer dan 450 clubs in 12 landen. Gebruik nooit de oude cijfers (250 of 400).
+- **Feiten:** NextRound draait bij meer dan 450 clubs in 12 landen, met meer dan 5000 gebruikers. Gebruik nooit de oude cijfers (250 of 400).
 - **Reviews:** alleen echte reviews uit `src/data/reviews.ts`. Reviews met `status: 'voorbeeld'` zijn templatetekst: alleen tonen via `zichtbareReviews()`, met label "Voorbeeldtekst", nooit in productie.
 - **Copy:** Nederlands, je-vorm, direct en menselijk. Geen em-dashes. Geen buzzwords. Geen verzonnen cijfers, reviews of quotes: alleen echte namen en verhalen. Onbevestigde cijfers als `[placeholder]` laten staan en melden.
 - **Product realistisch tonen:** bokszakken hangen aan een rail dicht langs de zijwand, aan korte kettingen. Naast/achter elke bokszak hangt een tablet aan de muur (iPad-achtig, ronde hoeken), nooit op een standaard. Eén tablet per bokszak, altijd. Een TV kan een teamchallenge-dashboard tonen met live data per zak (hits, force, speed, intensity) plus totalen.
